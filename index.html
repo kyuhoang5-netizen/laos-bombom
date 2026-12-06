@@ -105,7 +105,7 @@ const packages = [
 ];
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const page=document.getElementById(id);if(page)page.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(id==='reviews')loadReviews();if(id==='inquiries')loadInquiries();if(id==='packages')renderPackages('allPackages');}
 function renderPackages(target){const el=document.getElementById(target);if(!el)return;el.innerHTML=packages.map(p=>`<article class="package-card"><div class="badge">PACKAGE ${p.code}</div><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${p.price}</div><button class="btn" onclick="openPackage('${p.code}')">상세 내용 보기 →</button></article>`).join('');}
-function openPackage(code){const p=packages.find(x=>x.code===code);if(!p)return;document.getElementById('packageDetailContent').innerHTML=`<div class="detail-hero"><div class="badge">PACKAGE ${p.code}</div><h1>${p.name}</h1><p>${p.desc}</p><div class="price" style="color:#f4d86a">${p.price} / 1인 기준</div><small>기본 안내 가격이며, 인원·일정·구성에 따라 최종 금액이 달라질 수 있습니다.</small></div><div class="detail-cols"><div class="panel"><h2>포함 내용</h2><ul class="list">${p.items.map(i=>`<li>${i}</li>`).join('')}</ul><p class="small">추가 옵션 및 정확한 제공 조건은 예약 전 상담으로 확인해 주세요.</p></div><div class="panel"><h2>예약 신청</h2><input id="bookingDate" type="date" class="field"><input id="bookingGuests" type="number" min="1" value="1" class="field" placeholder="인원"><input id="bookingName" class="field" placeholder="예약자 이름"><input id="bookingContact" class="field" placeholder="연락처 / 메신저 ID"><textarea id="bookingRequests" class="field" rows="3" placeholder="요청 사항"></textarea><button class="btn" onclick="submitBooking('${p.code}')">예약 상담 신청</button><p id="bookingStatus" class="small">예약 신청은 로그인 후 가능합니다.</p></div></div>`;showPage('packageDetail');}
+function openPackage(code){const p=packages.find(x=>x.code===code);if(!p)return;document.getElementById('packageDetailContent').innerHTML=`<div class="detail-hero"><div class="badge">PACKAGE ${p.code}</div><h1>${p.name}</h1><p>${p.desc}</p><div class="price" style="color:#f4d86a">${p.price} / 1인 기준</div><small>기본 안내 가격이며, 인원·일정·구성에 따라 최종 금액이 달라질 수 있습니다.</small></div><div class="detail-cols"><div class="panel"><h2>포함 내용</h2><ul class="list">${p.items.map(i=>`<li>${i}</li>`).join('')}</ul><p class="small">추가 옵션 및 정확한 제공 조건은 예약 전 상담으로 확인해 주세요.</p></div><div class="panel"><h2>예약 신청</h2><input id="bookingDate" type="date" class="field"><input id="bookingGuests" type="number" min="1" value="1" class="field" placeholder="인원"><input id="bookingName" class="field" placeholder="예약자 이름"><input id="bookingContact" class="field" placeholder="연락처 / 메신저 ID"><textarea id="bookingRequests" class="field" rows="3" placeholder="요청 사항"></textarea><button class="btn" onclick="submitBooking('${p.code}')">예약 상담 신청</button><p id="bookingStatus" class="small">로그인 없이 예약 상담을 신청할 수 있습니다. 접수 내용은 관리자만 확인합니다.</p></div></div>`;showPage('packageDetail');}
 async function refreshAuth(){const {data}=await sb.auth.getSession();currentUser=data.session?.user||null;const el=document.getElementById('authStatus');el.innerHTML=currentUser?`<span>${currentUser.email}</span>　<button class="linkbtn" onclick="logout()">로그아웃</button>`:`<a href="#auth" onclick="showPage('auth')">로그인 · 회원가입</a>`;}
 async function login(){const email=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPassword').value;const {error}=await sb.auth.signInWithPassword({email,password});document.getElementById('authMessage').textContent=error?error.message:'로그인되었습니다.';await refreshAuth();}
 async function signup(){const email=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPassword').value;if(password.length<6){document.getElementById('authMessage').textContent='비밀번호는 6자 이상 입력해 주세요.';return;}const {error}=await sb.auth.signUp({email,password});document.getElementById('authMessage').textContent=error?error.message:'가입 요청 완료. 이메일 인증이 필요할 수 있습니다.';}
@@ -117,7 +117,52 @@ async function submitReview(){if(!currentUser){reviewMessage.textContent='먼저
 async function loadReviews(){const el=document.getElementById('reviewList');if(!el)return;const {data,error}=await sb.from('reviews').select('id,title,body,status,created_at').eq('status','published').order('created_at',{ascending:false}).limit(50);if(error){el.textContent='후기를 불러오지 못했습니다: '+error.message;return;}el.innerHTML=data.length?data.map(r=>`<article class="post"><span class="badge">${new Date(r.created_at).toLocaleDateString('ko-KR')}</span><h3>${escapeHtml(r.title)}</h3><p>${escapeHtml(r.body)}</p></article>`).join(''):'아직 공개된 후기가 없습니다.';}
 async function submitInquiry(){const name=document.getElementById('inquiryName').value.trim();const subject=document.getElementById('inquirySubject').value.trim();const message=document.getElementById('inquiryMessage').value.trim();const contact=document.getElementById('contactValue').value.trim();if(!name||!subject||!message||!contact){inquiryMessageStatus.textContent='이름, 문의 제목, 문의 내용, 연락처를 모두 입력해 주세요.';return;}const savedMessage=`신청자: ${name}\\n\\n${message}`;inquiryMessageStatus.textContent='상담을 접수하고 있습니다...';const {error}=await sb.from('inquiries').insert({user_id:currentUser?.id??null,subject,message:savedMessage,contact_method:contactMethod.value,contact_value:contact});if(error){inquiryMessageStatus.textContent='문의 접수 오류: '+error.message;return;}const {error:notifyError}=await sb.functions.invoke('notify-new-inquiry',{body:{name,subject,message,contact_method:contactMethod.value,contact_value:contact}});inquiryMessageStatus.textContent=notifyError?'상담은 접수됐지만 관리자 알림 전송에 실패했습니다. 봄봄에서 확인 후 연락드리겠습니다.':'상담 문의가 접수되었습니다. 담당자가 확인 후 연락드리겠습니다.';document.getElementById('inquiryName').value='';document.getElementById('inquirySubject').value='';document.getElementById('inquiryMessage').value='';document.getElementById('contactValue').value='';if(currentUser)loadInquiries();}
 async function loadInquiries(){const el=document.getElementById('inquiryList');if(!el)return;if(!currentUser){el.textContent='로그인 후 내 문의를 확인할 수 있습니다.';return;}const {data,error}=await sb.from('inquiries').select('subject,message,status,admin_reply,created_at').order('created_at',{ascending:false}).limit(30);if(error){el.textContent='문의 내역 오류: '+error.message;return;}el.innerHTML=data.length?data.map(x=>`<article class="post"><span class="badge">${escapeHtml(x.status)} · ${new Date(x.created_at).toLocaleDateString('ko-KR')}</span><h3>${escapeHtml(x.subject)}</h3><p>${escapeHtml(x.message)}</p>${x.admin_reply?`<p><b>관리자 답변</b><br>${escapeHtml(x.admin_reply)}</p>`:''}</article>`).join(''):'접수된 문의가 없습니다.';}
-async function submitBooking(code){if(!currentUser){bookingStatus.textContent='예약 신청은 로그인 후 이용할 수 있습니다.';return;}const customer_name=bookingName.value.trim(),contact_value=bookingContact.value.trim(),guest_count=Number(bookingGuests.value);if(!customer_name||!contact_value||guest_count<1){bookingStatus.textContent='이름, 연락처, 인원을 확인해 주세요.';return;}const {error}=await sb.from('package_bookings').insert({user_id:currentUser.id,package_code:code,travel_date:bookingDate.value||null,guest_count,customer_name,contact_value,requests:bookingRequests.value.trim()});bookingStatus.textContent=error?error.message:'예약 상담 신청이 접수되었습니다.';}
+async function submitBooking(code){
+  const status=document.getElementById('bookingStatus');
+  const customer_name=document.getElementById('bookingName').value.trim();
+  const contact_value=document.getElementById('bookingContact').value.trim();
+  const guest_count=Number(document.getElementById('bookingGuests').value);
+  const travel_date=document.getElementById('bookingDate').value||null;
+  const requests=document.getElementById('bookingRequests').value.trim();
+  const p=packages.find(x=>x.code===code);
+  if(!customer_name||!contact_value||!Number.isInteger(guest_count)||guest_count<1){
+    status.textContent='이름, 연락처, 인원을 확인해 주세요.';
+    return;
+  }
+  status.textContent='예약 신청을 접수하고 있습니다...';
+  const {error}=await sb.from('package_bookings').insert({
+    user_id:currentUser?.id??null,
+    package_code:code,
+    travel_date,
+    guest_count,
+    customer_name,
+    contact_value,
+    requests
+  });
+  if(error){
+    status.textContent='예약 접수 오류: '+error.message;
+    return;
+  }
+  const notifyMessage=[
+    '예약 상품: '+(p?.name||code),
+    '예약 날짜: '+(travel_date||'미정'),
+    '인원: '+guest_count+'명',
+    '요청 사항: '+(requests||'없음')
+  ].join('\\n');
+  const {error:notifyError}=await sb.functions.invoke('notify-new-inquiry',{
+    body:{
+      name:customer_name,
+      subject:'[예약 신청] '+(p?.name||code),
+      message:notifyMessage,
+      contact_method:'전화 / 메신저',
+      contact_value
+    }
+  });
+  status.textContent=notifyError
+    ?'예약은 접수됐지만 관리자 알림 전송에 실패했습니다. 봄봄에서 확인 후 연락드리겠습니다.'
+    :'예약 상담 신청이 접수되었습니다. 담당자가 확인 후 연락드리겠습니다.';
+  document.getElementById('bookingRequests').value='';
+}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 async function recordVisit(){await sb.from('site_visits').insert({page_path:location.pathname+location.hash,referrer:document.referrer||null});const start=new Date();start.setHours(0,0,0,0);const {count}=await sb.from('site_visits').select('*',{count:'exact',head:true}).gte('created_at',start.toISOString());const {count:total}=await sb.from('site_visits').select('*',{count:'exact',head:true});todayCount.textContent=count??'-';totalCount.textContent=total??'-';onlineCount.textContent='측정 준비 중';}
 renderPackages('homePackages');refreshAuth();sb.auth.onAuthStateChange(()=>refreshAuth());recordVisit();
