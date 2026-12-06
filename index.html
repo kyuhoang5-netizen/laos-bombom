@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="라오스 여행을 더 편안하고 특별하게, 라오스 봄봄">
+<title>라오스 봄봄 | Laos Bombom</title>
+<style>
+:root{--navy:#142b35;--navy2:#203d47;--teal:#16877e;--mint:#dceee8;--sand:#f5f1e8;--paper:#fffdf8;--ink:#203139;--muted:#718087;--line:#e5e1d7;--orange:#e58a4c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--sand);color:var(--ink);font-family:Arial,"Noto Sans KR",sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}
+.utility{background:var(--navy);color:#d8e4e4;padding:10px max(24px,calc((100% - 1380px)/2));display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:18px}.stats{display:flex;gap:22px;flex-wrap:wrap}.stats b{color:white}.utility-right{display:flex;gap:16px;align-items:center}
+.brandbar{background:var(--paper);border-bottom:1px solid var(--line)}.brand-inner{max-width:1380px;margin:auto;padding:20px 24px;display:flex;align-items:center;gap:34px}
+.logo{display:flex;align-items:center;gap:10px;min-width:190px}.mark{width:46px;height:46px;border:2px solid var(--teal);border-radius:15px 15px 15px 4px;display:grid;place-items:center;color:var(--teal);font-size:25px;font-weight:900;transform:rotate(-3deg)}.logo-text{display:flex;flex-direction:column;gap:3px}.logo-text strong{font-size:23px;letter-spacing:-1.5px;color:var(--navy)}.logo-text small{font-size:10px;letter-spacing:2.2px;color:var(--teal);font-weight:800}
+nav{display:flex;align-items:center;justify-content:space-between;gap:17px;flex:1;flex-wrap:wrap}nav>a,.dropbtn{font-size:13px;font-weight:750;white-space:nowrap;color:var(--navy)}nav>a:hover,.dropbtn:hover{color:var(--teal)}
+.dropdown{position:relative}.dropbtn{border:0;background:none;cursor:pointer;padding:10px 0}.dropmenu{display:none;position:absolute;z-index:20;top:100%;left:-12px;min-width:165px;background:white;border:1px solid var(--line);box-shadow:0 12px 28px #142b3518}.dropdown:hover .dropmenu,.dropdown:focus-within .dropmenu{display:block}.dropmenu a{display:block;padding:12px 14px;font-size:13px}.dropmenu a:hover{background:var(--mint);color:var(--teal)}
+.search{width:220px;display:flex;background:#f0eee8;border-radius:5px;padding:0 12px;align-items:center;flex-shrink:0}.search input{width:100%;padding:13px 3px;border:0;background:transparent;color:var(--ink);outline:none}.search button{border:0;background:none;color:var(--teal);font-size:22px;cursor:pointer}
+main{max-width:1380px;margin:auto;padding:28px 24px 60px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,.8fr);gap:20px}.hero{min-height:485px;position:relative;overflow:hidden;border-radius:16px;background:var(--navy);display:flex;align-items:flex-end}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10252de8 0%,#10252d9c 47%,#10252d20 100%),url('assets/hero-ktv.jpg') center/cover;filter:saturate(.78)}
+.hero-copy{position:relative;z-index:1;padding:52px;max-width:690px;color:white}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#b8e3d8;font-size:12px;letter-spacing:2px;font-weight:800}.eyebrow:before{content:"";width:25px;height:2px;background:var(--orange)}.hero h1{font-size:clamp(34px,4vw,54px);line-height:1.2;margin:19px 0 16px;letter-spacing:-2px}.hero h1 em{font-style:normal;color:#f0b47e}.hero p{line-height:1.85;color:#e4eeee;font-size:15px}.actions{display:flex;gap:11px;margin-top:27px;flex-wrap:wrap}.btn{display:inline-block;padding:14px 20px;background:var(--teal);color:white;font-weight:750;border-radius:5px}.btn.secondary{background:#ffffff15;border:1px solid #ffffff80}
+.hero-note{position:absolute;right:24px;top:24px;background:#fffdf0;color:var(--navy);padding:13px 16px;border-radius:6px;font-size:12px;font-weight:bold;box-shadow:0 8px 25px #0002}
+.rightcol{display:flex;flex-direction:column;gap:16px}.box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:23px}.box h3{margin:0 0 17px;font-size:19px;color:var(--navy)}.login-fields{display:grid;gap:9px}.login-fields input{width:100%;border:1px solid var(--line);border-radius:5px;padding:12px;background:#faf9f5}.login-action{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:12px;color:var(--muted)}.login-action button{background:var(--teal);color:white;border:0;border-radius:4px;padding:10px 23px;cursor:pointer}.inquiry-list a{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;color:#53646b}.inquiry-list a:last-child{border-bottom:0}.inquiry-list span{color:var(--teal);white-space:nowrap}
+.contact-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:20px 0 55px}.contact{padding:19px 16px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:750}.contact .symbol{font-size:23px}.kakao{background:#f7df67;color:#3c3414}.whatsapp{background:#d9eee4;color:#146b4e}.telegram{background:#dcebf2;color:#17617c}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:0 0 22px}.section-head h2{margin:0;color:var(--navy);font-size:25px;letter-spacing:-1px}.section-head p{margin:7px 0 0;color:var(--muted);font-size:13px}.section-head>a{font-size:13px;color:var(--teal);font-weight:bold}
+.content-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:30px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 25px #142b3510}.card img{width:100%;height:190px;object-fit:cover;display:block}.card-body{padding:16px}.tag{color:var(--teal);font-size:11px;font-weight:800;letter-spacing:.3px;margin-bottom:9px}.card h3{font-size:17px;line-height:1.45;margin:0 0 9px;color:var(--navy)}.card p{font-size:12px;line-height:1.7;color:var(--muted);min-height:42px}.card-foot{border-top:1px solid var(--line);padding:12px 16px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between}.card-foot a{color:var(--teal);font-weight:bold}
+.sidebox{background:var(--navy);color:white;padding:23px;border-radius:11px;margin-bottom:15px}.sidebox h3{font-size:18px;margin:0 0 13px}.sidebox p{font-size:12px;line-height:1.8;color:#c2d1d1}.dest a{display:block;padding:13px 0;border-bottom:1px solid #ffffff24;font-size:13px;color:#e7eeee}.dest a:last-child{border:0}.sidebox.light{background:var(--mint);color:var(--navy)}.sidebox.light p{color:#536a6a}.sidebox.light a{color:var(--teal);font-weight:bold;font-size:13px}
+.booking-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:54px}.booking{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;gap:15px;align-items:center}.booking .ico{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:var(--mint);color:var(--teal);font-size:22px}.booking h3{font-size:16px;margin:0 0 6px;color:var(--navy)}.booking p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}
+footer{margin-top:65px;border-top:1px solid #d9d4c9;padding:35px 0 10px;display:flex;justify-content:space-between;gap:25px;color:var(--muted)}footer .brand{font-size:24px;color:var(--navy);font-weight:900}footer p{font-size:12px;line-height:1.8}footer .links{display:flex;gap:20px;flex-wrap:wrap;font-size:12px}
+.quick{position:fixed;right:20px;bottom:90px;background:var(--teal);color:white;border:0;border-radius:12px;padding:16px 13px;font-weight:bold;z-index:30;box-shadow:0 5px 18px #0002;cursor:pointer}.top{position:fixed;right:25px;bottom:25px;border:0;border-radius:50%;width:42px;height:42px;background:var(--navy);color:white;font-weight:bold;cursor:pointer}.notice{color:#879194;font-size:11px;margin-top:20px}
+@media(max-width:1120px){.brand-inner{flex-wrap:wrap;gap:16px}nav{order:3;flex-basis:100%;justify-content:flex-start;gap:16px}.search{margin-left:auto}.hero-grid,.content-grid{grid-template-columns:1fr}.rightcol{display:grid;grid-template-columns:1fr 1fr}.hero{min-height:430px}}
+@media(max-width:700px){.utility{padding:10px 14px}.stats{gap:8px 13px}.stats span:nth-child(n+4){display:none}.brand-inner{padding:17px 15px}.logo{min-width:150px}.logo-text strong{font-size:20px}nav{gap:8px 14px}nav>a,.dropbtn{font-size:12px}.search{order:4;width:100%;margin:0}main{padding:18px 14px 45px}.hero{min-height:440px}.hero-copy{padding:28px 24px}.hero h1{font-size:34px}.hero p{font-size:13px}.hero-note{right:12px;top:12px}.rightcol{display:flex}.contact-strip{grid-template-columns:1fr;gap:9px;margin-bottom:40px}.contact{padding:15px}.cards{grid-template-columns:1fr 1fr;gap:12px}.card img{height:135px}.card-body{padding:12px}.card h3{font-size:14px}.card p{font-size:11px}.booking-grid{grid-template-columns:1fr;margin-top:38px}.section-head h2{font-size:20px}.section-head p{font-size:11px}footer{display:block}footer .links{margin-top:20px;gap:14px}.quick{right:12px;bottom:75px}.top{right:14px}}
+@media(max-width:420px){.cards{grid-template-columns:1fr}.card img{height:190px}.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="utility"><div class="stats"><span>●　현재 접속자 <b>16</b></span><span>오늘 방문자 <b>1,019</b></span><span>어제 방문자 <b>1,428</b></span><span>최대 방문자 <b>2,512</b></span><span>전체 방문자 <b>161,834</b></span></div><div class="utility-right"><a href="#login">로그인</a><a href="#login">회원가입</a><span>한국어 ▾</span></div></div>
+<div class="brandbar"><div class="brand-inner">
+<a class="logo" href="#"><span class="mark">봄</span><span class="logo-text"><strong>라오스 봄봄</strong><small>LAOS · TRAVEL GUIDE</small></span></a>
+<nav aria-label="주 메뉴">
+<a href="#about">봄봄 소개</a><a href="#massage">마사지</a><a href="#ktv">KTV가라오케</a><a href="#night">밤문화</a><a href="#villa">풀빌라, 숙소</a><a href="#golf">골프</a><a href="#reviews">여행 후기</a><a href="#stories">여행 스토리</a>
+<div class="dropdown"><button class="dropbtn">예약 안내 ▾</button><div class="dropmenu"><a href="#hotel">호텔 예약</a><a href="#flight">항공권 예약</a><a href="#packages">여행상품 예약</a></div></div><a href="#contact">상담문의</a>
+</nav><form class="search" id="searchForm"><input id="searchInput" placeholder="여행정보 검색" aria-label="검색"><button aria-label="검색">⌕</button></form>
+</div></div>
+<main>
+<section class="hero-grid">
+<div class="hero"><div class="hero-note">라오스 여행, 한 곳에서 편하게</div><div class="hero-copy"><div class="eyebrow">LAOS · YOUR WAY</div><h1>낯선 라오스가<br><em>내 여행처럼 편안하게.</em></h1><p>비엔티안의 골목부터 방비엥의 자연까지.<br>여행 정보와 현지 예약을 봄봄에서 한 번에 만나보세요.</p><div class="actions"><a class="btn" href="#travel">여행 정보 둘러보기 →</a><a class="btn secondary" href="#contact">맞춤 상담 요청</a></div></div></div>
+<aside class="rightcol">
+<div class="box" id="login"><h3>회원 로그인</h3><div class="login-fields"><input type="email" placeholder="이메일"><input type="password" placeholder="비밀번호"></div><div class="login-action"><a href="#login">회원가입 · 비밀번호 찾기</a><button onclick="alert('회원 시스템 연결 후 이용할 수 있습니다.')">로그인</button></div><p class="notice">안전한 회원 전용 문의 기능 준비 중</p></div>
+<div class="box"><h3>최근 상담문의</h3><div class="inquiry-list"><a href="#contact">호텔 예약 문의 <span>비공개</span></a><a href="#contact">골프 일정 문의 <span>비공개</span></a><a href="#contact">여행상품 견적 문의 <span>비공개</span></a></div></div>
+</aside></section>
+<section class="contact-strip" id="contact">
+<a class="contact kakao" href="#" onclick="alert('카카오톡 상담 링크 연결 예정입니다.');return false"><span class="symbol">●</span> 카카오톡 상담　<strong>laosbombom</strong></a>
+<a class="contact whatsapp" href="#" onclick="alert('WhatsApp 상담 링크 연결 예정입니다.');return false"><span class="symbol">☎</span> 왓츠앱 상담　<strong>@laosbombom</strong></a>
+<a class="contact telegram" href="#" onclick="alert('텔레그램 상담 링크 연결 예정입니다.');return false"><span class="symbol">➤</span> 텔레그램 상담　<strong>@laosbombom</strong></a>
+</section>
+<section class="content-grid" id="travel"><div>
+<div class="section-head"><div><h2>라오스 여행 정보</h2><p>여행 준비부터 현지에서 꼭 필요한 정보까지</p></div><a href="#stories">전체 정보 보기 →</a></div>
+<div class="cards">
+<article class="card" id="ktv"><img src="assets/ktv-card.jpg" alt="비엔티안 KTV"><div class="card-body"><div class="tag">현지 가이드 · 비엔티안</div><h3>KTV 가라오케 이용 가이드</h3><p>방문 전 알아두면 좋은 기본 정보와 이용 팁을 확인하세요.</p></div><div class="card-foot">봄봄 가이드 <a href="#ktv">자세히 보기 ↗</a></div></article>
+<article class="card" id="stories"><img src="assets/tour-card.jpg" alt="라오스 여행"><div class="card-body"><div class="tag">여행 스토리 · 라오스</div><h3>나에게 맞는 라오스 여행 일정</h3><p>여행 기간과 예산에 맞춰 나만의 일정을 준비해 보세요.</p></div><div class="card-foot">봄봄 가이드 <a href="#stories">자세히 보기 ↗</a></div></article>
+<article class="card" id="villa"><img src="assets/villa-card.jpg" alt="라오스 숙소"><div class="card-body"><div class="tag">숙소 정보 · 비엔티안</div><h3>풀빌라와 편안한 숙소 선택</h3><p>위치와 인원, 일정에 맞는 숙소 선택 팁을 소개합니다.</p></div><div class="card-foot">봄봄 가이드 <a href="#villa">자세히 보기 ↗</a></div></article>
+<article class="card" id="massage"><img src="assets/massage-card.jpg" alt="라오스 마사지"><div class="card-body"><div class="tag">휴식 · 마사지</div><h3>여행의 피로를 풀어주는 마사지</h3><p>마사지와 스파 이용 시 알아둘 점을 정리했습니다.</p></div><div class="card-foot">봄봄 가이드 <a href="#massage">자세히 보기 ↗</a></div></article>
+<article class="card" id="night"><img src="assets/package-card.jpg" alt="라오스 밤문화"><div class="card-body"><div class="tag">현지 정보 · 비엔티안</div><h3>비엔티안의 저녁과 밤 즐기기</h3><p>야시장과 공연, 야간 이동 시 유용한 정보를 확인하세요.</p></div><div class="card-foot">봄봄 가이드 <a href="#night">자세히 보기 ↗</a></div></article>
+<article class="card" id="golf"><img src="assets/golf-card.jpg" alt="라오스 골프"><div class="card-body"><div class="tag">액티비티 · 골프</div><h3>초록빛 필드에서 즐기는 라오스 골프</h3><p>골프장 선택과 라운딩 준비 정보를 안내합니다.</p></div><div class="card-foot">봄봄 가이드 <a href="#golf">자세히 보기 ↗</a></div></article>
+</div></div>
+<aside><div class="sidebox"><h3>어디로 떠나볼까요?</h3><div class="dest"><a href="#travel">비엔티안　도시와 메콩강의 여유 →</a><a href="#travel">방비엥　푸른 자연과 액티비티 →</a><a href="#travel">루앙프라방　역사와 문화의 도시 →</a></div></div>
+<div class="sidebox light"><h3>봄봄 여행 소식</h3><p>라오스 여행 준비 체크리스트와 새 소식을 확인하세요.</p><a href="#stories">봄봄 소식 보기 →</a></div>
+<div class="sidebox light" id="reviews"><h3>여행 후기</h3><p>여행자의 경험과 추천 장소를 나누는 공간입니다.</p><a href="#reviews">후기 게시판 보기 →</a></div></aside></section>
+<section class="booking-grid" aria-label="예약 서비스">
+<a class="booking" id="hotel" href="#contact"><span class="ico">⌂</span><span><h3>호텔 예약</h3><p>지역과 일정에 맞는 숙소 상담</p></span></a>
+<a class="booking" id="flight" href="#contact"><span class="ico">✈</span><span><h3>항공권 예약</h3><p>출발지와 날짜별 항공권 문의</p></span></a>
+<a class="booking" id="packages" href="#contact"><span class="ico">◇</span><span><h3>여행상품 예약</h3><p>맞춤 투어와 여행 일정 상담</p></span></a>
+</section>
+<footer id="about"><div><div class="brand">라오스 봄봄</div><p>당신의 라오스 여행을 더 편안하고 특별하게.<br>비엔티안 · 방비엥 · 루앙프라방 여행 정보</p></div><div class="links"><a href="#about">봄봄 소개</a><a href="#travel">여행정보</a><a href="#stories">여행 스토리</a><a href="#contact">상담문의</a><a href="#about">개인정보 보호</a></div></footer>
+<p class="notice">현재 페이지는 디자인 시안입니다. 회원가입, 게시판, 예약 접수, 메신저 링크는 백엔드 및 실제 계정 연결 후 활성화됩니다.</p>
+</main>
+<button class="quick" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">상담<br>문의</button><button class="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+document.getElementById('searchForm').addEventListener('submit',function(e){e.preventDefault();const q=document.getElementById('searchInput').value.trim().toLowerCase();if(!q)return;const cards=[...document.querySelectorAll('.card')];const found=cards.find(c=>c.innerText.toLowerCase().includes(q));if(found){found.scrollIntoView({behavior:'smooth',block:'center'});found.style.outline='2px solid #16877e';setTimeout(()=>found.style.outline='',1600)}else alert('첫 화면에 해당 검색 결과가 없습니다. 게시판 검색은 다음 단계에서 연결합니다.')});
+</script>
+</body></html>
