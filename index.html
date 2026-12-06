@@ -163,9 +163,37 @@ async function refreshAuth(){
   currentUser=data?.session?.user||null;
   renderAuthUI();
 }
-async function login(){const email=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPassword').value;const {error}=await sb.auth.signInWithPassword({email,password});document.getElementById('authMessage').textContent=error?error.message:'로그인되었습니다.';await refreshAuth();}
+async function login(){
+  const emailInput=document.getElementById('loginEmail');
+  const passwordInput=document.getElementById('loginPassword');
+  const message=document.getElementById('authMessage');
+  const email=emailInput?.value.trim()||'';
+  const password=passwordInput?.value||'';
+
+  if(!email||!password){
+    if(message) message.textContent='이메일과 비밀번호를 모두 입력해 주세요.';
+    return;
+  }
+
+  if(message) message.textContent='로그인 확인 중...';
+  const {data,error}=await sb.auth.signInWithPassword({email,password});
+
+  if(error){
+    // 로그인 실패 시 입력칸을 지우거나 로그인 패널을 다시 그리지 않습니다.
+    if(message) message.textContent='로그인 실패: '+error.message;
+    return;
+  }
+
+  currentUser=data?.user||data?.session?.user||null;
+  renderAuthUI();
+}
 async function signup(){const email=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPassword').value;if(password.length<6){document.getElementById('authMessage').textContent='비밀번호는 6자 이상 입력해 주세요.';return;}const {error}=await sb.auth.signUp({email,password});document.getElementById('authMessage').textContent=error?error.message:'가입 요청 완료. 이메일 인증이 필요할 수 있습니다.';}
-async function loginFromAccount(){const {error}=await sb.auth.signInWithPassword({email:accountEmail.value.trim(),password:accountPassword.value});accountMessage.textContent=error?error.message:'로그인되었습니다.';await refreshAuth();}
+async function loginFromAccount(){
+  const {data,error}=await sb.auth.signInWithPassword({email:accountEmail.value.trim(),password:accountPassword.value});
+  if(error){accountMessage.textContent='로그인 실패: '+error.message;return;}
+  currentUser=data?.user||data?.session?.user||null;
+  renderAuthUI();
+}
 async function signupFromAccount(){const {error}=await sb.auth.signUp({email:accountEmail.value.trim(),password:accountPassword.value});accountMessage.textContent=error?error.message:'가입 요청 완료. 이메일 인증 메일을 확인해 주세요.';}
 async function resetPassword(){const email=document.getElementById('loginEmail').value.trim();if(!email){authMessage.textContent='이메일을 먼저 입력해 주세요.';return;}const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin});authMessage.textContent=error?error.message:'비밀번호 재설정 이메일을 보냈습니다.';}
 async function logout(){const {error}=await sb.auth.signOut();if(error){alert('로그아웃 오류: '+error.message);return;}currentUser=null;renderAuthUI();}
