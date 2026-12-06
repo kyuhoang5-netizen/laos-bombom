@@ -93,6 +93,7 @@ const SUPABASE_URL = 'https://gmaohplhyhoydwvskzst.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_CKtgpaZ_3tEXyucROkPsVA_NVUIMB6B';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 let currentUser = null;
+let passwordRecoveryMode = false;
 
 const packages = [
 {code:'A',name:'풀빌라 패키지',price:'$3XX',desc:'풀빌라, 렌터카(기사 포함), 마사지 2시간, 한식(아침·저녁), 가라오케',items:['풀빌라 숙박','렌터카 및 기사','마사지 2시간','한식 아침·저녁','가라오케']},
@@ -108,6 +109,16 @@ function renderPackages(target){const el=document.getElementById(target);if(!el)
 function openPackage(code){const p=packages.find(x=>x.code===code);if(!p)return;document.getElementById('packageDetailContent').innerHTML=`<div class="detail-hero"><div class="badge">PACKAGE ${p.code}</div><h1>${p.name}</h1><p>${p.desc}</p><div class="price" style="color:#f4d86a">${p.price} / 1인 기준</div><small>기본 안내 가격이며, 인원·일정·구성에 따라 최종 금액이 달라질 수 있습니다.</small></div><div class="detail-cols"><div class="panel"><h2>포함 내용</h2><ul class="list">${p.items.map(i=>`<li>${i}</li>`).join('')}</ul><p class="small">추가 옵션 및 정확한 제공 조건은 예약 전 상담으로 확인해 주세요.</p></div><div class="panel"><h2>예약 신청</h2><input id="bookingDate" type="date" class="field"><input id="bookingGuests" type="number" min="1" value="1" class="field" placeholder="인원"><input id="bookingName" class="field" placeholder="예약자 이름"><input id="bookingContact" class="field" placeholder="연락처 / 메신저 ID"><textarea id="bookingRequests" class="field" rows="3" placeholder="요청 사항"></textarea><button class="btn" onclick="submitBooking('${p.code}')">예약 상담 신청</button><p id="bookingStatus" class="small">로그인 없이 예약 상담을 신청할 수 있습니다. 접수 내용은 관리자만 확인합니다.</p></div></div>`;showPage('packageDetail');}
 function renderAuthUI(){
   const loginBox=document.getElementById('loginBox');
+  if(passwordRecoveryMode && loginBox){
+    loginBox.innerHTML=`
+      <h3>새 비밀번호 설정</h3>
+      <p class="small">새로 사용할 비밀번호를 두 번 입력해 주세요.</p>
+      <input class="field" id="newPassword" type="password" placeholder="새 비밀번호 (6자 이상)" autocomplete="new-password">
+      <input class="field" id="confirmNewPassword" type="password" placeholder="새 비밀번호 확인" autocomplete="new-password">
+      <button class="btn" onclick="saveNewPassword()">비밀번호 변경</button>
+      <p class="small" id="passwordRecoveryMessage">비밀번호 변경 후 새 비밀번호로 로그인할 수 있습니다.</p>`;
+    return;
+  }
   const authStatus=document.getElementById('authStatus');
 
   if(currentUser){
@@ -195,7 +206,35 @@ async function loginFromAccount(){
   renderAuthUI();
 }
 async function signupFromAccount(){const {error}=await sb.auth.signUp({email:accountEmail.value.trim(),password:accountPassword.value});accountMessage.textContent=error?error.message:'가입 요청 완료. 이메일 인증 메일을 확인해 주세요.';}
-async function resetPassword(){const email=document.getElementById('loginEmail').value.trim();if(!email){authMessage.textContent='이메일을 먼저 입력해 주세요.';return;}const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin});authMessage.textContent=error?error.message:'비밀번호 재설정 이메일을 보냈습니다.';}
+async function resetPassword(){
+  const email=document.getElementById('loginEmail')?.value.trim()||'';
+  const message=document.getElementById('authMessage');
+  if(!email){if(message)message.textContent='비밀번호를 재설정할 이메일을 먼저 입력해 주세요.';return;}
+  if(message)message.textContent='비밀번호 재설정 메일 발송 중...';
+  const {error}=await sb.auth.resetPasswordForEmail(email,{
+    redirectTo:location.origin+'/#reset-password'
+  });
+  if(message)message.textContent=error
+    ?'메일 발송 실패: '+error.message
+    :'비밀번호 재설정 메일을 보냈습니다. 메일의 버튼을 눌러 새 비밀번호를 설정해 주세요.';
+}
+async function saveNewPassword(){
+  const password=document.getElementById('newPassword')?.value||'';
+  const confirm=document.getElementById('confirmNewPassword')?.value||'';
+  const message=document.getElementById('passwordRecoveryMessage');
+  if(password.length<6){if(message)message.textContent='비밀번호는 6자 이상 입력해 주세요.';return;}
+  if(password!==confirm){if(message)message.textContent='두 비밀번호가 서로 다릅니다.';return;}
+  if(message)message.textContent='비밀번호 변경 중...';
+  const {error}=await sb.auth.updateUser({password});
+  if(error){if(message)message.textContent='변경 실패: '+error.message;return;}
+  passwordRecoveryMode=false;
+  if(message)message.textContent='비밀번호가 변경되었습니다. 새 비밀번호로 로그인해 주세요.';
+  await sb.auth.signOut();
+  currentUser=null;
+  renderAuthUI();
+  const authMessage=document.getElementById('authMessage');
+  if(authMessage)authMessage.textContent='비밀번호가 변경되었습니다. 새 비밀번호로 로그인해 주세요.';
+}
 async function logout(){const {error}=await sb.auth.signOut();if(error){alert('로그아웃 오류: '+error.message);return;}currentUser=null;renderAuthUI();}
 async function submitReview(){if(!currentUser){reviewMessage.textContent='먼저 로그인해 주세요.';return;}const title=reviewTitle.value.trim(),body=reviewBody.value.trim();if(!title||!body){reviewMessage.textContent='제목과 내용을 입력해 주세요.';return;}const {error}=await sb.from('reviews').insert({author_id:currentUser.id,title,body,status:'pending'});reviewMessage.textContent=error?error.message:'후기가 등록되었습니다. 관리자 승인 후 공개됩니다.';if(!error){reviewTitle.value='';reviewBody.value='';loadReviews();}}
 async function loadReviews(){const el=document.getElementById('reviewList');if(!el)return;const {data,error}=await sb.from('reviews').select('id,title,body,status,created_at').eq('status','published').order('created_at',{ascending:false}).limit(50);if(error){el.textContent='후기를 불러오지 못했습니다: '+error.message;return;}el.innerHTML=data.length?data.map(r=>`<article class="post"><span class="badge">${new Date(r.created_at).toLocaleDateString('ko-KR')}</span><h3>${escapeHtml(r.title)}</h3><p>${escapeHtml(r.body)}</p></article>`).join(''):'아직 공개된 후기가 없습니다.';}
@@ -251,7 +290,13 @@ function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 async function recordVisit(){await sb.from('site_visits').insert({page_path:location.pathname+location.hash,referrer:document.referrer||null});const start=new Date();start.setHours(0,0,0,0);const {count}=await sb.from('site_visits').select('*',{count:'exact',head:true}).gte('created_at',start.toISOString());const {count:total}=await sb.from('site_visits').select('*',{count:'exact',head:true});todayCount.textContent=count??'-';totalCount.textContent=total??'-';onlineCount.textContent='측정 준비 중';}
 renderPackages('homePackages');
 refreshAuth();
-sb.auth.onAuthStateChange((_event,session)=>{
+sb.auth.onAuthStateChange((event,session)=>{
+  if(event==='PASSWORD_RECOVERY'){
+    passwordRecoveryMode=true;
+    currentUser=session?.user||null;
+    renderAuthUI();
+    return;
+  }
   currentUser=session?.user||null;
   renderAuthUI();
 });
