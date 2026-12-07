@@ -36,6 +36,42 @@ footer{margin-top:55px;border-top:1px solid #d9d4c9;padding:30px 0;color:var(--m
 @media(max-width:850px){.tip-grid{grid-template-columns:repeat(2,1fr)}.admin-layout{grid-template-columns:1fr}}
 @media(max-width:600px){.tip-grid{grid-template-columns:1fr}.tip-content{padding:16px}}
 
+
+/* ABOUT - 봄봄소개 */
+.about-wrap{color:var(--ink)}
+.about-kicker{display:inline-block;color:var(--teal);font-size:11px;font-weight:800;letter-spacing:2px}
+.about-story{display:grid;grid-template-columns:1.15fr .85fr;overflow:hidden;border-radius:15px;background:var(--navy);margin-bottom:34px;min-height:390px}
+.about-story-copy{padding:clamp(25px,4vw,48px);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.about-story-copy h1{font-size:clamp(30px,4vw,47px);line-height:1.28;margin:14px 0 18px;color:#fff}
+.about-story-copy h1 em{font-style:normal;color:#f0b47e}
+.about-story-copy p{font-size:14px;line-height:2;color:#e0e9e8;margin:0}
+.about-story-photo{min-height:320px;background:linear-gradient(0deg,#10252d25,#10252d10),url('assets/hero-ktv.jpg') center/cover}
+.about-quote{margin:26px 0 36px;padding:24px 26px;border-left:4px solid var(--orange);background:var(--paper);border-radius:0 10px 10px 0}
+.about-quote strong{display:block;font-size:clamp(18px,2.5vw,25px);line-height:1.6;color:var(--navy)}
+.about-quote span{display:block;margin-top:8px;color:var(--muted);font-size:12px}
+.about-section{margin:34px 0}
+.about-section-head{margin-bottom:16px}
+.about-section-head h2{font-size:24px;color:var(--navy);margin:0 0 7px}
+.about-section-head p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}
+.about-values{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.about-value{padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:11px}
+.about-value .about-icon{font-size:26px;margin-bottom:12px}
+.about-value h3{font-size:17px;color:var(--navy);margin:0 0 9px}
+.about-value p{font-size:13px;color:var(--muted);line-height:1.85;margin:0}
+.about-founder{display:grid;grid-template-columns:.75fr 1.25fr;gap:22px;align-items:center;background:var(--mint);padding:25px;border-radius:12px}
+.about-years{font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.35;color:var(--navy)}
+.about-founder p{font-size:13px;line-height:1.9;color:var(--ink);margin:0}
+.about-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.about-step{padding:17px;background:var(--paper);border:1px solid var(--line);border-radius:9px}
+.about-step b{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:var(--teal);color:#fff;margin-bottom:11px}
+.about-step h3{font-size:14px;color:var(--navy);margin:0 0 7px}
+.about-step p{font-size:12px;line-height:1.75;color:var(--muted);margin:0}
+.about-cta{margin-top:35px;text-align:center;background:var(--navy);color:#fff;padding:30px 20px;border-radius:12px}
+.about-cta h2{margin:0 0 9px;font-size:clamp(20px,3vw,28px)}
+.about-cta p{font-size:13px;color:#dce8e6;line-height:1.8;margin:0 0 18px}
+@media(max-width:760px){.about-story{grid-template-columns:1fr}.about-story-photo{min-height:220px;order:-1}.about-values{grid-template-columns:1fr}.about-founder{grid-template-columns:1fr}.about-steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.about-steps{grid-template-columns:1fr}.about-quote{padding:19px}}
+
 </style>
 </head>
 <body>
@@ -44,7 +80,7 @@ footer{margin-top:55px;border-top:1px solid #d9d4c9;padding:30px 0;color:var(--m
 </div><div id="authStatus"><a href="#auth" onclick="showPage('auth')">로그인 · 회원가입</a></div><span id="adminNavSlot"></span></div>
 <header class="brandbar"><div class="brand-inner">
 <a class="logo" href="#home" onclick="showPage('home')"><span class="mark">봄</span><span><strong>라오스 봄봄</strong><small>LAOS · TRAVEL GUIDE</small></span></a>
-<nav><a href="#home" onclick="showPage('home')">봄봄소개</a><a href="#karaoke" onclick="showPage('karaoke')">가라오케</a><a href="#stay" onclick="showPage('stay')">풀빌라/호텔</a><a href="#golf" onclick="showPage('golf')">골프</a><a href="#packages" onclick="showPage('packages')">패키지 상품</a><a href="#travelTips" onclick="showPage('travelTips')">라오스 여행꿀팁</a><a href="#reviews" onclick="showPage('reviews')">여행후기</a><a href="#inquiries" onclick="showPage('inquiries')">상담문의</a></nav>
+<nav><a href="#about" onclick="showPage('about')">봄봄소개</a><a href="#karaoke" onclick="showPage('karaoke')">가라오케</a><a href="#stay" onclick="showPage('stay')">풀빌라/호텔</a><a href="#golf" onclick="showPage('golf')">골프</a><a href="#packages" onclick="showPage('packages')">패키지 상품</a><a href="#travelTips" onclick="showPage('travelTips')">라오스 여행꿀팁</a><a href="#reviews" onclick="showPage('reviews')">여행후기</a><a href="#inquiries" onclick="showPage('inquiries')">상담문의</a></nav>
 </div></header>
 <main>
 <section id="home" class="page active">
@@ -58,6 +94,60 @@ footer{margin-top:55px;border-top:1px solid #d9d4c9;padding:30px 0;color:var(--m
 <div class="section-head"><div><h2>라오스 프리미엄 패키지</h2><p>원하는 여행 스타일에 맞는 상품을 선택하세요.</p></div><a href="#packages" onclick="showPage('packages')">전체 상품 보기 →</a></div>
 <div class="package-grid" id="homePackages"></div>
 <footer><b>라오스 봄봄</b><br>라오스 여행을 더 편안하고 특별하게.<br>비엔티안 · 방비엥 · 루앙프라방</footer>
+</section>
+
+<section id="about" class="page">
+ <div class="about-wrap">
+  <div class="about-story">
+   <div class="about-story-copy">
+    <span class="about-kicker">ABOUT LAOS BOMBOM</span>
+    <h1>낯선 라오스에서,<br><em>여러분 곁에 봄봄이 있습니다.</em></h1>
+    <p>여행 정보는 검색으로 찾을 수 있지만, 현지에서 갑자기 어려운 일이 생겼을 때는 직접 함께할 사람이 필요합니다. 봄봄은 라오스를 처음 찾는 여행자가 조금 더 안심하고 여행할 수 있도록 돕는 현지 여행 파트너가 되고자 합니다.</p>
+    <div class="actions">
+     <button class="btn" onclick="showPage('inquiries')">봄봄에 상담하기 →</button>
+     <button class="btn secondary" onclick="showPage('travelTips')">여행 정보 살펴보기</button>
+    </div>
+   </div>
+   <div class="about-story-photo" role="img" aria-label="라오스의 밤거리 풍경"></div>
+  </div>
+  <div class="about-quote">
+   <strong>“라오스에 아는 사람이 한 명 생긴 것처럼, 여행 내내 든든한 편이 되어드리겠습니다.”</strong>
+   <span>라오스 봄봄이 지향하는 여행 파트너의 모습입니다.</span>
+  </div>
+  <section class="about-section">
+   <div class="about-section-head"><h2>봄봄을 시작한 이유</h2><p>처음 방문하는 나라에서는 작은 선택 하나도 걱정이 될 수 있습니다.</p></div>
+   <div class="panel">
+    <p style="line-height:2;margin:0 0 12px">처음 라오스에 오는 여행자라면 이런 생각을 할 수 있습니다. 안내받은 가격이 적당한 걸까? 믿을 수 있는 업체일까? 말이 통하지 않으면 어떻게 하지? 예상하지 못한 문제가 생기면 누구에게 도움을 요청해야 할까?</p>
+    <p style="line-height:2;margin:0 0 12px">요즘은 AI와 인터넷 검색으로 많은 정보를 얻을 수 있습니다. 하지만 현장에서 직접 확인하고 움직여야 하는 일, 사람과 사람 사이의 소통이 필요한 일, 갑작스러운 상황에서 누군가 곁에서 도와야 하는 일은 정보만으로 해결하기 어렵습니다.</p>
+    <p style="line-height:2;margin:0">봄봄은 바로 그 차이를 이해하는 데서 출발했습니다. 여행 상품을 연결하는 데 그치지 않고, 여행자가 현지에서 마주하는 불편과 걱정을 줄이는 안내자가 되고 싶습니다.</p>
+   </div>
+  </section>
+  <section class="about-section">
+   <div class="about-section-head"><h2>현지에서 살아본 경험으로</h2><p>검색만으로는 알기 어려운 생활의 감각과 현장 경험을 바탕으로 안내합니다.</p></div>
+   <div class="about-founder">
+    <div class="about-years">태국 8년<br>라오스 2년 반</div>
+    <p>태국에서 8년, 라오스에서 2년 반을 생활하며 현지의 문화와 생활 방식, 사람들과 소통하는 방법을 직접 경험했습니다. 낯선 곳에서 길을 찾고, 언어와 문화의 차이를 이해하고, 예상하지 못한 상황을 하나씩 해결해 온 시간입니다. 이 경험을 바탕으로 여행자의 입장에서 생각하고, 확인할 수 있는 정보는 정확하게 확인해 안내하겠습니다.</p>
+   </div>
+  </section>
+  <section class="about-section">
+   <div class="about-section-head"><h2>봄봄이 지키고 싶은 세 가지 약속</h2><p>믿음은 말보다 실제 안내와 행동으로 쌓아가겠습니다.</p></div>
+   <div class="about-values">
+    <article class="about-value"><div class="about-icon">🔎</div><h3>솔직하고 투명한 안내</h3><p>가격과 서비스 조건을 가능한 한 명확하게 안내하겠습니다. 확인되지 않은 내용은 확정된 것처럼 말하지 않고, 추가 비용이 발생할 수 있는 부분도 사전에 설명하겠습니다.</p></article>
+    <article class="about-value"><div class="about-icon">🧭</div><h3>현지 경험을 바탕으로</h3><p>실제 생활 경험과 현지 상황을 바탕으로 여행자의 선택을 돕겠습니다. 여행자의 일정과 예산, 취향을 먼저 듣고 알맞은 방법을 함께 찾아보겠습니다.</p></article>
+    <article class="about-value"><div class="about-icon">🤝</div><h3>필요한 순간 함께</h3><p>이동, 의사소통, 예약 변경이나 예상치 못한 문제로 곤란할 때 가능한 해결 방법을 함께 찾겠습니다. 직접 해결할 수 없는 일은 관련 기관이나 전문 도움을 받을 수 있도록 안내하겠습니다.</p></article>
+   </div>
+  </section>
+  <section class="about-section">
+   <div class="about-section-head"><h2>봄봄과 함께하는 여행</h2><p>여행 전 준비부터 현지에서의 일정까지 필요한 서비스를 상담할 수 있습니다.</p></div>
+   <div class="about-steps">
+    <article class="about-step"><b>1</b><h3>여행 계획 상담</h3><p>날짜와 인원, 예산, 원하는 여행 스타일을 알려주세요.</p></article>
+    <article class="about-step"><b>2</b><h3>정보와 조건 확인</h3><p>숙소, 골프, 이동, 가라오케 등 필요한 내용을 확인합니다.</p></article>
+    <article class="about-step"><b>3</b><h3>일정과 비용 안내</h3><p>포함 내용과 비용을 확인하고 여행 계획을 조율합니다.</p></article>
+    <article class="about-step"><b>4</b><h3>현지에서 도움</h3><p>여행 중 필요한 문의와 어려움에 가능한 범위에서 함께 대응합니다.</p></article>
+   </div>
+  </section>
+  <div class="about-cta"><h2>라오스 여행, 혼자 걱정하지 마세요.</h2><p>여행 전 궁금한 점부터 현지에서 필요한 도움까지<br>봄봄에 편하게 물어보세요.</p><button class="btn" onclick="showPage('inquiries')">여행 상담 시작하기 →</button></div>
+ </div>
 </section>
 
 <section id="karaoke" class="page">
