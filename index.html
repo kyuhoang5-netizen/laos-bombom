@@ -11,7 +11,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--sand);color:var(--ink);font-family:Arial,"Noto Sans KR",sans-serif}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}
 .utility{background:var(--navy);color:#d8e4e4;padding:10px max(20px,calc((100% - 1320px)/2));display:flex;justify-content:space-between;gap:14px;font-size:12px}.stats{display:flex;gap:18px;flex-wrap:wrap}.stats b{color:#fff}.brandbar{background:var(--paper);border-bottom:1px solid var(--line)}.brand-inner{max-width:1320px;margin:auto;padding:18px 20px;display:flex;align-items:center;gap:28px}.logo{display:flex;align-items:center;gap:10px;min-width:185px}.mark{width:44px;height:44px;border:2px solid var(--teal);border-radius:14px 14px 14px 4px;display:grid;place-items:center;color:var(--teal);font-size:24px;font-weight:900}.logo strong{display:block;font-size:22px;color:var(--navy)}.logo small{font-size:10px;letter-spacing:2px;color:var(--teal);font-weight:bold}
 nav{display:flex;align-items:center;justify-content:space-between;gap:15px;flex:1;flex-wrap:wrap}nav a{font-size:13px;font-weight:750;color:var(--navy)}nav a:hover{color:var(--teal)}
-main{max-width:1320px;margin:auto;padding:26px 20px 55px}.hero-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.8fr);gap:18px}.hero{min-height:440px;position:relative;overflow:hidden;border-radius:15px;background:linear-gradient(90deg,#10252de8,#10252d45),url('assets/hero-ktv.jpg') center/cover;display:flex;align-items:flex-end}.hero-copy{padding:45px;color:white;max-width:690px}.eyebrow{color:#b8e3d8;font-size:12px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(34px,4vw,53px);line-height:1.2;margin:18px 0}.hero h1 em{font-style:normal;color:#f0b47e}.hero p{line-height:1.8}.btn{display:inline-block;border:0;border-radius:5px;padding:13px 18px;background:var(--teal);color:#fff;font-weight:bold;cursor:pointer}.btn.secondary{background:#ffffff20;border:1px solid #ffffff80}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.box,.panel{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:20px}.box h3,.panel h2{margin:0 0 15px;color:var(--navy)}.rightcol{display:flex;flex-direction:column;gap:14px}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:5px;background:#fff;margin:4px 0}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.small{font-size:12px;color:var(--muted)}.linkbtn{border:0;background:none;color:var(--teal);cursor:pointer;padding:5px}.contact-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 45px}.contact{padding:17px;border-radius:8px;text-align:center;font-weight:bold}.kakao{background:#f7df67}.whatsapp{background:#d9eee4}.telegram{background:#dcebf2}
+main{max-width:1320px;margin:auto;padding:26px 20px 55px}.hero-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.8fr);gap:18px}.hero{min-height:440px;position:relative;overflow:hidden;border-radius:15px;background:linear-gradient(90deg,#10252de8,#10252d45),url('assets/hero-ktv.jpg') center/cover;display:flex;align-items:flex-end}.hero-slider{background:#14252d;isolation:isolate}.hero-slide{position:absolute;inset:0;z-index:0;background-position:center;background-size:cover;opacity:0;transition:opacity .9s ease}.hero-slide.active{opacity:1}.hero-slider:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,24,34,.88),rgba(8,24,34,.24));z-index:-1;pointer-events:none}.hero-controls{position:absolute;right:20px;bottom:18px;display:flex;align-items:center;gap:10px;z-index:2}.hero-controls>button{width:32px;height:32px;border:1px solid #ffffff99;border-radius:50%;background:#10252d99;color:#fff;font-size:22px;cursor:pointer}.hero-dots{display:flex;gap:7px}.hero-dots button{width:9px;height:9px;border:0;border-radius:50%;padding:0;background:#ffffff80;cursor:pointer}.hero-dots button.active{width:23px;border-radius:8px;background:#fff}.hero-copy{position:relative;z-index:1;padding:45px;color:white;max-width:690px}.eyebrow{color:#b8e3d8;font-size:12px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(34px,4vw,53px);line-height:1.2;margin:18px 0}.hero h1 em{font-style:normal;color:#f0b47e}.hero p{line-height:1.8}.btn{display:inline-block;border:0;border-radius:5px;padding:13px 18px;background:var(--teal);color:#fff;font-weight:bold;cursor:pointer}.btn.secondary{background:#ffffff20;border:1px solid #ffffff80}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.box,.panel{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:20px}.box h3,.panel h2{margin:0 0 15px;color:var(--navy)}.rightcol{display:flex;flex-direction:column;gap:14px}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:5px;background:#fff;margin:4px 0}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.small{font-size:12px;color:var(--muted)}.linkbtn{border:0;background:none;color:var(--teal);cursor:pointer;padding:5px}.contact-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 45px}.contact{padding:17px;border-radius:8px;text-align:center;font-weight:bold}.kakao{background:#f7df67}.whatsapp{background:#d9eee4}.telegram{background:#dcebf2}
 .section-head{display:flex;justify-content:space-between;align-items:end;margin:0 0 18px}.section-head h2{margin:0;color:var(--navy);font-size:24px}.section-head p{margin:6px 0 0;color:var(--muted);font-size:13px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:var(--paper);border:1px solid var(--line);border-radius:9px;overflow:hidden}.card img{width:100%;height:180px;object-fit:cover;display:block}.card-body{padding:15px}.tag{font-size:11px;color:var(--teal);font-weight:bold}.card h3{font-size:17px;color:var(--navy);margin:8px 0}.card p{font-size:12px;color:var(--muted);line-height:1.6}.card-foot{border-top:1px solid var(--line);padding:11px 15px;color:var(--teal);font-size:12px;font-weight:bold}
 .content-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:25px}.sidebox{background:var(--navy);color:white;padding:20px;border-radius:10px;margin-bottom:13px}.sidebox h3{margin-top:0}.sidebox a{display:block;padding:10px 0;border-bottom:1px solid #ffffff25;font-size:13px}.sidebox.light{background:var(--mint);color:var(--navy)}.sidebox.light a{color:var(--teal);font-weight:bold}
 .hidden{display:none!important}.page{display:none}.page.active{display:block}.package-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.package-card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px}.package-card h3{margin:0 0 8px;color:var(--navy)}.price{font-size:25px;font-weight:900;color:var(--teal);margin:12px 0}.detail-hero{background:var(--navy);color:white;border-radius:12px;padding:28px;margin-bottom:18px}.detail-hero h1{margin:0 0 8px}.detail-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.list{line-height:1.9}.post{border-bottom:1px solid var(--line);padding:14px 0}.post h3{margin:0 0 6px;color:var(--navy)}.post p{white-space:pre-wrap;line-height:1.7}.badge{font-size:11px;color:var(--teal);font-weight:bold}
@@ -82,6 +82,79 @@ footer{margin-top:55px;border-top:1px solid #d9d4c9;padding:30px 0;color:var(--m
 .stay-form{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px;margin-top:22px}.stay-form h2{color:var(--navy);margin:0 0 7px}.stay-form .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stay-form label{font-size:12px;font-weight:750;color:var(--navy);display:block;margin:7px 0 4px}.stay-form .field{margin:0;color:#203139;background:#fff}.stay-form textarea{min-height:90px;resize:vertical}.stay-form .full{grid-column:1/-1}.stay-status{font-size:12px;color:var(--teal);margin-top:10px;line-height:1.7}.stay-disclaimer{font-size:11px;line-height:1.7;color:var(--muted);margin-top:12px}
 @media(max-width:700px){.stay-choice{grid-template-columns:1fr}.stay-card img{height:210px}.stay-how{grid-template-columns:1fr}.stay-form .form-grid{grid-template-columns:1fr}.stay-form .full{grid-column:auto}.stay-price strong{font-size:28px}}
 
+
+/* Restored detailed karaoke page styles */
+/* KARAOKE PAGE */
+.karaoke-hero{padding:clamp(28px,5vw,58px);border-radius:14px;background:linear-gradient(115deg,#142b35,#1b4b50);color:#fff;margin-bottom:30px}
+.karaoke-kicker{font-size:11px;letter-spacing:2px;color:#a9d9cd;font-weight:800}
+.karaoke-hero h1{font-size:clamp(32px,4.5vw,52px);line-height:1.25;margin:15px 0}
+.karaoke-hero h1 em{font-style:normal;color:#f0b47e}
+.karaoke-hero p{font-size:14px;line-height:1.9;color:#e1ece9;margin:0 0 22px}
+.karaoke-intro{margin:30px 0 18px}
+.karaoke-intro h2{font-size:25px;color:var(--navy);margin:8px 0}
+.karaoke-intro p{font-size:13px;color:var(--muted);line-height:1.85;max-width:850px}
+.karaoke-venues{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 28px}
+.karaoke-venue{display:flex;gap:15px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:20px;min-height:190px}
+.karaoke-number{font-size:26px;font-weight:900;color:#d4a477;line-height:1}
+.karaoke-venue-main{flex:1}
+.karaoke-label{font-size:10px;letter-spacing:1.5px;color:var(--teal);font-weight:800}
+.karaoke-venue h3{font-size:19px;color:var(--navy);margin:7px 0}
+.karaoke-venue p{font-size:12px;line-height:1.8;color:var(--muted);min-height:44px}
+.karaoke-compare-panel{margin:25px 0}
+.karaoke-table-wrap{overflow-x:auto}
+.karaoke-table{width:100%;border-collapse:collapse;min-width:650px;font-size:12px;text-align:center}
+.karaoke-table th,.karaoke-table td{padding:13px 10px;border-bottom:1px solid var(--line)}
+.karaoke-table thead th{background:var(--navy);color:#fff}
+.karaoke-table tbody th{text-align:left;color:var(--navy);background:#f8f6f0}
+.karaoke-table td{color:var(--muted)}
+.karaoke-disclaimer{line-height:1.8;margin-top:14px}
+.karaoke-booking{display:grid;grid-template-columns:.85fr 1.15fr;gap:25px;background:var(--mint);border-radius:13px;padding:clamp(20px,4vw,38px);margin-top:28px}
+.karaoke-booking-copy h2{font-size:27px;color:var(--navy);margin:9px 0}
+.karaoke-booking-copy p,.karaoke-booking-copy li{font-size:13px;line-height:1.9;color:#42585b}
+.karaoke-booking-copy ul{padding-left:18px}
+.karaoke-booking-form{background:var(--paper);padding:20px;border-radius:10px}
+.karaoke-booking-form label{display:block;font-size:12px;font-weight:750;color:var(--navy)}
+.karaoke-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.karaoke-contact-row .field:first-child{max-width:145px}
+.karaoke-submit{width:100%;margin-top:7px}
+.karaoke-booking{grid-template-columns:1fr}
+.karaoke-venue{min-height:0}
+.karaoke-venue p{min-height:0}
+/* KARAOKE REVIEW CARDS + FORM CONTROL VISIBILITY */
+.karaoke-venue{min-height:245px}
+.karaoke-venue p.karaoke-review{min-height:0;margin:10px 0 13px;line-height:1.85}
+.karaoke-strength{display:flex;flex-direction:column;gap:4px;padding:10px 11px;background:#f5f2eb;border-radius:7px;margin:10px 0 12px;font-size:11px;line-height:1.6}
+.karaoke-strength b{color:var(--navy)}
+.karaoke-strength span{color:var(--muted)}
+.karaoke-reviews-heading{margin:34px 0 15px}
+.karaoke-reviews-heading h2{font-size:24px;color:var(--navy);margin:8px 0}
+.karaoke-reviews-heading p{font-size:13px;line-height:1.8;color:var(--muted);max-width:850px}
+.karaoke-review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:28px}
+.karaoke-review-card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:19px}
+.karaoke-review-card h3{margin:0 0 9px;color:var(--navy);font-size:18px}
+.karaoke-review-card p{font-size:12px;line-height:1.9;color:var(--muted);min-height:92px}
+.karaoke-review-card small{display:block;border-top:1px solid var(--line);padding-top:10px;font-size:10px;color:#8b8174;line-height:1.6}
+.karaoke-booking-form .field{color:#24343a!important;background:#fff!important;border:1px solid #b9c4c2!important;min-height:44px}
+.karaoke-booking-form select.field{color:#24343a!important;-webkit-text-fill-color:#24343a;appearance:auto}
+.karaoke-booking-form select.field option{color:#24343a;background:#fff}
+.karaoke-booking-form input[type="date"].field{color:#24343a!important;-webkit-text-fill-color:#24343a;color-scheme:light;min-height:46px}
+.karaoke-booking-form input[type="date"]::-webkit-datetime-edit{color:#24343a}
+.karaoke-booking-form input[type="date"]::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer}
+.karaoke-booking-form .field:focus{outline:2px solid #7aa69b;outline-offset:1px}
+/* KARAOKE VENUE FEATURE CARDS */
+.karaoke-venues-featured{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.karaoke-venue-featured{display:block;padding:0;overflow:hidden;min-height:0}
+.karaoke-photo-placeholder{height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;background:linear-gradient(135deg,#142b35,#456b68 55%,#c18b60);letter-spacing:2px;font-weight:850}
+.karaoke-photo-placeholder.oasis{background:linear-gradient(135deg,#202b48,#56627d 55%,#b18a70)}
+.karaoke-photo-placeholder.goldmoon{background:linear-gradient(135deg,#29202c,#765044 55%,#c49a57)}
+.karaoke-photo-placeholder small{font-size:11px;letter-spacing:0;font-weight:500;color:#f4e9dc}
+.karaoke-venue-featured .karaoke-venue-main{padding:20px}
+.karaoke-venue-featured .karaoke-review{min-height:105px}
+.karaoke-venue-featured .karaoke-strength{min-height:65px}
+.karaoke-photo-placeholder{height:210px}
+
+@media(max-width:700px){.hero{min-height:390px}.hero-copy{padding:28px 22px 70px}.hero-controls{right:14px;bottom:14px}}
+.stay-promo-figure{margin:18px 0 24px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.stay-promo-figure img{display:block;width:100%;height:auto}.stay-promo-figure figcaption{padding:9px 13px;color:var(--muted);font-size:12px}
 </style>
 </head>
 <body>
@@ -95,7 +168,13 @@ footer{margin-top:55px;border-top:1px solid #d9d4c9;padding:30px 0;color:var(--m
 <main>
 <section id="home" class="page active">
 <div class="hero-grid">
-<div class="hero"><div class="hero-copy"><div class="eyebrow">LAOS · YOUR WAY</div><h1>라오스 여행의 시작,<br><em>봄봄과 함께 편안하게.</em></h1><p>라오스 현지 정보부터 가라오케, 숙소, 골프와 여행 패키지까지.<br>여행 준비에 필요한 정보를 봄봄에서 만나보세요.</p><div class="actions"><button class="btn" onclick="showPage('packages')">패키지 상품 보기 →</button><button class="btn secondary" onclick="showPage('inquiries')">맞춤 상담 요청</button></div></div></div>
+<div class="hero hero-slider" id="homeHero" aria-label="봄봄 주요 서비스 배너">
+ <div class="hero-slide active" data-image="assets/hero-travel.png" data-eyebrow="LAOS · YOUR WAY" data-title="라오스 여행의 시작,<br><em>봄봄과 함께 편안하게.</em>" data-copy="현지 정보부터 숙소, 골프, 가라오케까지.<br>낯선 라오스에서 봄봄이 함께합니다." data-cta="여행 패키지 보기" data-target="packages"></div>
+ <div class="hero-slide" data-image="assets/hero-karaoke.jpg" data-eyebrow="VIENTIANE · KARAOKE" data-title="비엔티안 가라오케,<br><em>취향에 맞게 선택하세요.</em>" data-copy="K1 · 오아시스 · 골드문 특징을 확인하고<br>원하는 업장으로 예약 상담을 신청하세요." data-cta="가라오케 둘러보기" data-target="karaoke"></div>
+ <div class="hero-slide" data-image="assets/hero-villa.png" data-eyebrow="VIENTIANE · STAY" data-title="여행 인원에 맞는 숙소,<br><em>봄봄이 찾아드립니다.</em>" data-copy="커플·소규모 여행은 5성급 호텔,<br>친구·가족 단체는 프라이빗 풀빌라를 추천합니다." data-cta="숙소 선택하기" data-target="stay"></div>
+ <div class="hero-copy"><div class="eyebrow" id="heroEyebrow">LAOS · YOUR WAY</div><h1 id="heroTitle">라오스 여행의 시작,<br><em>봄봄과 함께 편안하게.</em></h1><p id="heroCopy">현지 정보부터 숙소, 골프, 가라오케까지.<br>낯선 라오스에서 봄봄이 함께합니다.</p><div class="actions"><button class="btn" id="heroCta" onclick="showPage('packages')">여행 패키지 보기 →</button><button class="btn secondary" onclick="showPage('inquiries')">맞춤 상담 요청</button></div></div>
+ <div class="hero-controls"><button type="button" id="heroPrev" aria-label="이전 배너">‹</button><div id="heroDots" class="hero-dots"></div><button type="button" id="heroNext" aria-label="다음 배너">›</button></div>
+</div>
 <aside class="rightcol">
 <div class="box" id="loginBox"><h3>회원 로그인</h3><input class="field" id="loginEmail" type="email" placeholder="이메일"><input class="field" id="loginPassword" type="password" placeholder="비밀번호"><div class="row"><button class="btn" onclick="login()">로그인</button><button class="linkbtn" onclick="signup()">회원가입</button><button class="linkbtn" onclick="resetPassword()">비밀번호 재설정</button></div><p class="small" id="authMessage">로그인하면 후기 작성과 비공개 상담을 이용할 수 있습니다.</p></div>
 <div class="box"><h3>봄봄 주요 메뉴</h3><p><a href="#packages" onclick="showPage('packages')">A~G 프리미엄 패키지</a></p><p><a href="#travelTips" onclick="showPage('travelTips')">라오스 여행꿀팁</a></p><p><a href="#reviews" onclick="showPage('reviews')">여행자 후기 게시판</a></p><p><a href="#inquiries" onclick="showPage('inquiries')">1:1 비공개 상담문의</a></p></div>
@@ -161,12 +240,80 @@ footer{margin-top:55px;border-top:1px solid #d9d4c9;padding:30px 0;color:var(--m
 </section>
 
 <section id="karaoke" class="page">
-<div class="detail-hero"><div class="badge">LAOS BOMBOM GUIDE</div><h1>가라오케</h1><p>비엔티안 가라오케 이용 정보와 예약 상담을 안내합니다.</p><button class="btn" onclick="showPage('inquiries')">가라오케 상담하기</button></div>
-<div class="panel"><h2>가라오케 이용 안내</h2><p>업체별 위치, 이용 시간, 요금 및 예약 가능 여부는 상담을 통해 확인해 주세요.</p><p class="small">실제 업체 정보와 사진은 확인된 자료를 받은 뒤 등록합니다.</p></div>
+  <div class="karaoke-hero">
+    <div class="karaoke-kicker">LAOS BOMBOM · KARAOKE GUIDE</div>
+    <h1>비엔티안 가라오케,<br><em>원하는 분위기로 선택하세요.</em></h1>
+    <p>K1·오아시스·골드문, 세 곳의 개성과 장점을 소개합니다.<br class="desktop-only"> 방문 날짜와 인원에 맞는 예약 상담도 봄봄이 도와드립니다.</p>
+    <button class="btn" onclick="document.getElementById('karaoke-booking').scrollIntoView({behavior:'smooth'})">가라오케 예약 상담하기 ↓</button>
+  </div>
+
+  <div class="karaoke-intro">
+    <div><span class="about-kicker">V I E N T I A N E · K T V</span><h2>각 업장마다 다른 매력을 확인해 보세요.</h2>
+    <p>업장별로 알려진 특징을 중심으로 정리했습니다. 출근 인원과 이용 조건은 날짜에 따라 달라질 수 있으므로 예약 전 최신 정보를 확인해 드립니다.</p></div>
+  </div>
+
+  <div class="karaoke-venues karaoke-venues-featured">
+    <article class="karaoke-venue karaoke-venue-featured">
+      <div class="karaoke-photo-placeholder"><span>K1 KARAOKE</span><small>업장 사진 준비 중</small></div>
+      <div class="karaoke-venue-main">
+        <span class="karaoke-label">MODERN FACILITIES · WIDE SELECTION</span><h3>K1 가라오케</h3>
+        <p class="karaoke-review">최근 출근 인원이 가장 많은 편으로 알려져 있으며, 최신 시설과 다양한 선택폭이 강점입니다. 여러 선택지를 살펴보고 활기 있는 분위기를 원하는 분께 잘 어울립니다.</p>
+        <div class="karaoke-strength"><b>K1의 포인트</b><span>풍부한 출근 인원 · 최신 시설 · 폭넓은 선택</span></div>
+        <button class="linkbtn" onclick="selectKaraokeVenue('K1')">K1 선택하고 상담하기 →</button>
+      </div>
+    </article>
+    <article class="karaoke-venue karaoke-venue-featured">
+      <div class="karaoke-photo-placeholder oasis"><span>OASIS KARAOKE</span><small>업장 사진 준비 중</small></div>
+      <div class="karaoke-venue-main">
+        <span class="karaoke-label">VARIED AGES · EXPERIENCED STAFF</span><h3>오아시스 가라오케</h3>
+        <p class="karaoke-review">다양한 연령층의 도우미가 있으며, 현장 경험이 풍부한 베테랑 도우미가 많다는 점이 특징입니다. 취향과 대화 분위기에 맞춰 선택하고 싶은 분께 추천합니다.</p>
+        <div class="karaoke-strength"><b>오아시스의 포인트</b><span>다양한 연령대 · 경험 많은 베테랑 도우미</span></div>
+        <button class="linkbtn" onclick="selectKaraokeVenue('오아시스')">오아시스 선택하고 상담하기 →</button>
+      </div>
+    </article>
+    <article class="karaoke-venue karaoke-venue-featured">
+      <div class="karaoke-photo-placeholder goldmoon"><span>GOLD MOON</span><small>업장 사진 준비 중</small></div>
+      <div class="karaoke-venue-main">
+        <span class="karaoke-label">WARM HOSPITALITY · YOUNG & CUTE</span><h3>골드문 가라오케</h3>
+        <p class="karaoke-review">오랜 운영 경험을 바탕으로 손님을 친절하게 응대하는 곳입니다. 젊고 귀여운 분위기의 도우미가 많은 점도 골드문만의 특징입니다.</p>
+        <div class="karaoke-strength"><b>골드문의 포인트</b><span>오랜 운영 경험 · 친절한 응대 · 젊고 귀여운 분위기</span></div>
+        <button class="linkbtn" onclick="selectKaraokeVenue('골드문')">골드문 선택하고 상담하기 →</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="karaoke-reviews-heading">
+    <span class="about-kicker">BOMBOM LOCAL GUIDE</span>
+    <h2>방문 전 확인도 봄봄이 도와드립니다.</h2>
+    <p>당일 출근 현황, 룸 이용 가능 여부, 예약 시간과 비용 등은 방문 날짜에 맞춰 확인한 뒤 안내해 드립니다.</p>
+  </div>
+
+  <div class="karaoke-booking" id="karaoke-booking">
+    <div class="karaoke-booking-copy">
+      <span class="about-kicker">KARAOKE RESERVATION</span>
+      <h2>가라오케 예약 상담</h2>
+      <p>원하는 업장과 방문 정보를 남겨주세요. 봄봄이 해당 날짜의 예약 가능 여부와 이용 조건을 확인해 안내해 드립니다.</p>
+      <ul><li>업장을 정하지 못했다면 ‘아직 미정’을 선택하세요.</li><li>가격과 추가 비용을 확인한 뒤 예약을 결정하셔도 됩니다.</li><li>상담 신청은 로그인 없이 가능합니다.</li></ul>
+    </div>
+    <div class="karaoke-booking-form">
+      <div class="karaoke-form-grid">
+        <label>희망 업장<select id="karaokeVenue" class="field"><option value="아직 미정">아직 미정 / 비교 상담</option><option value="K1">K1</option><option value="오아시스">오아시스</option><option value="골드문">골드문</option></select></label>
+        <label>방문 날짜<input id="karaokeDate" class="field karaoke-date" type="date" aria-label="방문 날짜"></label>
+        <label>방문 인원<select id="karaokeGuests" class="field"><option>1명</option><option selected>2명</option><option>3~4명</option><option>5~6명</option><option>7명 이상</option></select></label>
+        <label>희망 시간<select id="karaokeTime" class="field"><option value="오후 6시">오후 6시</option><option value="오후 7시">오후 7시</option><option value="오후 8시">오후 8시</option></select></label>
+      </div>
+      <label>이름<input id="karaokeName" class="field" placeholder="예약자 이름"></label>
+      <div class="row karaoke-contact-row"><select id="karaokeContactMethod" class="field"><option value="WhatsApp">WhatsApp</option><option value="KakaoTalk">카카오톡</option><option value="Telegram">텔레그램</option><option value="Phone">전화</option></select><input id="karaokeContact" class="field" placeholder="연락처 또는 메신저 아이디"></div>
+      <label>추가 요청사항<textarea id="karaokeNotes" class="field" rows="3" placeholder="예산, 픽업 요청, 단체룸 등 원하는 사항을 적어주세요."></textarea></label>
+      <button class="btn karaoke-submit" onclick="submitKaraokeInquiry()">예약 상담 신청하기</button>
+      <p class="small" id="karaokeBookingStatus">상담 접수 후 담당자가 확인하고 연락드립니다.</p>
+    </div>
+  </div>
 </section>
 
 <section id="stay" class="page">
  <div class="stay-hero"><span class="badge">LAOS BOMBOM · VIENTIANE STAY</span><h1>여행 인원에 맞춰, 숙소는 간단하게 선택하세요.</h1><p>커플과 3~4인 소규모 여행에는 편리한 5성급 호텔을, 친구·가족·골프 동반자와 함께하는 중소규모 단체 여행에는 프라이빗 풀빌라를 추천합니다. 봄봄이 날짜와 인원에 맞춰 숙소를 확인해 드립니다.</p></div>
+ <figure class="stay-promo-figure"><img src="assets/stay-promo-guide.png" alt="봄봄 비엔티안 호텔과 프라이빗 풀빌라 숙소 선택 안내" loading="lazy"><figcaption>숙소 선택 안내 이미지 · 풀빌라는 날짜와 인원에 따라 개별 확인 후 견적을 안내합니다.</figcaption></figure>
  <div class="stay-choice">
   <article class="stay-card">
    <img src="https://www.booking.muongthanh.com/images/hotels/rooms/original/deluxe-family-triple-room---copy_1678694860.jpg" alt="무엉탄 럭셔리 비엔티안 호텔 객실" loading="lazy" onerror="this.src='https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0d/e0/7f/c5/muong-thanh-luxury-vientiane.jpg?h=-1&s=1&w=1400'">
@@ -284,6 +431,29 @@ const packages = [
 {code:'F',name:'아파트 패키지',price:'$1XX',desc:'아파트 숙박과 가라오케 이용',items:['아파트 숙박','가라오케']},
 {code:'G',name:'아파트 + 에스코트 패키지',price:'$1XX',desc:'개별 상품으로 상세 내용은 상담 후 안내',items:['아파트 숙박','세부 구성은 개별 상담']}
 ];
+// Homepage hero carousel: three service banners, 5-second rotation.
+let heroIndex=0,heroTimer=null;
+function setHeroSlide(next){
+ const slides=[...document.querySelectorAll('.hero-slide')];if(!slides.length)return;
+ heroIndex=(next+slides.length)%slides.length;
+ slides.forEach((el,i)=>{el.classList.toggle('active',i===heroIndex);if(!el.dataset.loaded){el.style.backgroundImage=`url("${el.dataset.image}")`;el.dataset.loaded='1';}});
+ const el=slides[heroIndex];
+ document.getElementById('heroEyebrow').textContent=el.dataset.eyebrow;
+ document.getElementById('heroTitle').innerHTML=el.dataset.title;
+ document.getElementById('heroCopy').innerHTML=el.dataset.copy;
+ const cta=document.getElementById('heroCta');cta.textContent=el.dataset.cta+' →';cta.onclick=()=>showPage(el.dataset.target);
+ document.querySelectorAll('#heroDots button').forEach((b,i)=>b.classList.toggle('active',i===heroIndex));
+}
+function initHeroCarousel(){
+ const slides=[...document.querySelectorAll('.hero-slide')];if(!slides.length)return;
+ const dots=document.getElementById('heroDots');dots.innerHTML=slides.map((_,i)=>`<button type="button" aria-label="${i+1}번 배너" onclick="restartHeroCarousel(${i})"></button>`).join('');
+ document.getElementById('heroPrev').addEventListener('click',()=>restartHeroCarousel(heroIndex-1));
+ document.getElementById('heroNext').addEventListener('click',()=>restartHeroCarousel(heroIndex+1));
+ const hero=document.getElementById('homeHero');hero.addEventListener('mouseenter',()=>clearInterval(heroTimer));hero.addEventListener('mouseleave',startHeroCarousel);
+ setHeroSlide(0);startHeroCarousel();
+}
+function startHeroCarousel(){clearInterval(heroTimer);heroTimer=setInterval(()=>setHeroSlide(heroIndex+1),5000)}
+function restartHeroCarousel(index){setHeroSlide(index);startHeroCarousel()}
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const page=document.getElementById(id);if(page)page.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(id==='reviews')loadReviews();if(id==='inquiries')loadInquiries();if(id==='packages')renderPackages('allPackages');if(id==='travelTips')loadTravelTips();if(id==='tipAdmin')openTipAdmin();}
 function renderPackages(target){const el=document.getElementById(target);if(!el)return;el.innerHTML=packages.map(p=>`<article class="package-card"><div class="badge">PACKAGE ${p.code}</div><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${p.price}</div><button class="btn" onclick="openPackage('${p.code}')">상세 내용 보기 →</button></article>`).join('');}
 function openPackage(code){const p=packages.find(x=>x.code===code);if(!p)return;document.getElementById('packageDetailContent').innerHTML=`<div class="detail-hero"><div class="badge">PACKAGE ${p.code}</div><h1>${p.name}</h1><p>${p.desc}</p><div class="price" style="color:#f4d86a">${p.price} / 1인 기준</div><small>기본 안내 가격이며, 인원·일정·구성에 따라 최종 금액이 달라질 수 있습니다.</small></div><div class="detail-cols"><div class="panel"><h2>포함 내용</h2><ul class="list">${p.items.map(i=>`<li>${i}</li>`).join('')}</ul><p class="small">추가 옵션 및 정확한 제공 조건은 예약 전 상담으로 확인해 주세요.</p></div><div class="panel"><h2>예약 신청</h2><input id="bookingDate" type="date" class="field"><input id="bookingGuests" type="number" min="1" value="1" class="field" placeholder="인원"><input id="bookingName" class="field" placeholder="예약자 이름"><input id="bookingContact" class="field" placeholder="연락처 / 메신저 ID"><textarea id="bookingRequests" class="field" rows="3" placeholder="요청 사항"></textarea><button class="btn" onclick="submitBooking('${p.code}')">예약 상담 신청</button><p id="bookingStatus" class="small">로그인 없이 예약 상담을 신청할 수 있습니다. 접수 내용은 관리자만 확인합니다.</p></div></div>`;showPage('packageDetail');}
@@ -657,6 +827,57 @@ sb.auth.onAuthStateChange((event,session)=>{
 })();
 
 recordVisit();
+initHeroCarousel();
+
+/* Restored karaoke booking handlers */
+function initKaraokeDate(){
+  const dateInput=document.getElementById('karaokeDate');
+  if(dateInput){
+    const today=new Date();
+    const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+    dateInput.min=localToday;
+  }
+}
+document.addEventListener('DOMContentLoaded',initKaraokeDate);
+function selectKaraokeVenue(venue){
+  const select=document.getElementById('karaokeVenue');
+  if(select)select.value=venue;
+  document.getElementById('karaoke-booking').scrollIntoView({behavior:'smooth'});
+}
+async function submitKaraokeInquiry(){
+  const venue=document.getElementById('karaokeVenue').value;
+  const date=document.getElementById('karaokeDate').value;
+  const guests=document.getElementById('karaokeGuests').value;
+  const time=document.getElementById('karaokeTime').value;
+  const name=document.getElementById('karaokeName').value.trim();
+  const contact=document.getElementById('karaokeContact').value.trim();
+  const notes=document.getElementById('karaokeNotes').value.trim();
+  const status=document.getElementById('karaokeBookingStatus');
+  if(!name||!contact){status.textContent='이름과 연락처 또는 메신저 아이디를 입력해 주세요.';return;}
+  const subject='가라오케 예약 상담 - '+venue;
+  const message=[
+    '희망 업장: '+venue,
+    '방문 날짜: '+(date||'미정'),
+    '방문 인원: '+guests,
+    '희망 시간: '+time,
+    '추가 요청사항: '+(notes||'없음')
+  ].join('\\n');
+  document.getElementById('inquiryName').value=name;
+  document.getElementById('inquirySubject').value=subject;
+  document.getElementById('inquiryMessage').value=message;
+  document.getElementById('contactMethod').value=document.getElementById('karaokeContactMethod').value;
+  document.getElementById('contactValue').value=contact;
+  status.textContent='상담을 접수하고 있습니다...';
+  await submitInquiry();
+  const inquiryStatus=document.getElementById('inquiryMessageStatus').textContent;
+  status.textContent=inquiryStatus;
+  if(inquiryStatus.includes('접수되었습니다')){
+    document.getElementById('karaokeName').value='';
+    document.getElementById('karaokeContact').value='';
+    document.getElementById('karaokeNotes').value='';
+  }
+}
+async 
 </script>
 </body>
 </html>
