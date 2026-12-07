@@ -18,15 +18,33 @@ main{max-width:1320px;margin:auto;padding:26px 20px 55px}.hero-grid{display:grid
 footer{margin-top:55px;border-top:1px solid #d9d4c9;padding:30px 0;color:var(--muted);font-size:12px;line-height:1.8}.notice{font-size:11px;color:var(--muted);margin-top:12px}.quick{position:fixed;right:18px;bottom:75px;background:var(--teal);color:white;border:0;border-radius:10px;padding:14px;font-weight:bold;cursor:pointer}
 @media(max-width:950px){.brand-inner{flex-wrap:wrap}.hero-grid,.content-grid{grid-template-columns:1fr}.rightcol{display:grid;grid-template-columns:1fr 1fr}.cards,.package-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.brand-inner{padding:14px}.logo{min-width:100%}nav{justify-content:flex-start;gap:12px}.hero{min-height:400px}.hero-copy{padding:25px}.rightcol{display:flex}.contact-strip{grid-template-columns:1fr}.cards,.package-grid,.detail-cols{grid-template-columns:1fr}.card img{height:190px}.section-head h2{font-size:20px}main{padding:16px 13px 40px}}
+
+/* 여행꿀팁 */
+.tip-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.tip-toolbar .field{max-width:260px;margin:0}
+.tip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.tip-card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px;cursor:pointer}
+.tip-card:hover{border-color:var(--teal);transform:translateY(-2px)}
+.tip-card h3{color:var(--navy);margin:8px 0;font-size:17px}
+.tip-card p{color:var(--muted);font-size:13px;line-height:1.7}
+.tip-content{white-space:pre-wrap;line-height:1.9;background:var(--paper);border:1px solid var(--line);padding:24px;border-radius:10px}
+.admin-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:18px}
+.admin-list-item{border-bottom:1px solid var(--line);padding:12px 0}
+.admin-list-item h4{margin:0 0 7px;color:var(--navy)}
+.admin-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.btn.danger{background:#a33b36}
+@media(max-width:850px){.tip-grid{grid-template-columns:repeat(2,1fr)}.admin-layout{grid-template-columns:1fr}}
+@media(max-width:600px){.tip-grid{grid-template-columns:1fr}.tip-content{padding:16px}}
+
 </style>
 </head>
 <body>
 <div class="utility"><div class="stats">
 <span>현재 접속자 <b id="onlineCount">-</b></span><span>오늘 방문자 <b id="todayCount">-</b></span><span>전체 방문자 <b id="totalCount">-</b></span>
-</div><div id="authStatus"><a href="#auth" onclick="showPage('auth')">로그인 · 회원가입</a></div></div>
+</div><div id="authStatus"><a href="#auth" onclick="showPage('auth')">로그인 · 회원가입</a></div><span id="adminNavSlot"></span></div>
 <header class="brandbar"><div class="brand-inner">
 <a class="logo" href="#home" onclick="showPage('home')"><span class="mark">봄</span><span><strong>라오스 봄봄</strong><small>LAOS · TRAVEL GUIDE</small></span></a>
-<nav><a href="#home" onclick="showPage('home')">봄봄소개</a><a href="#karaoke" onclick="showPage('karaoke')">가라오케</a><a href="#stay" onclick="showPage('stay')">풀빌라/호텔</a><a href="#golf" onclick="showPage('golf')">골프</a><a href="#packages" onclick="showPage('packages')">패키지 상품</a><a href="#reviews" onclick="showPage('reviews')">여행후기</a><a href="#inquiries" onclick="showPage('inquiries')">상담문의</a></nav>
+<nav><a href="#home" onclick="showPage('home')">봄봄소개</a><a href="#karaoke" onclick="showPage('karaoke')">가라오케</a><a href="#stay" onclick="showPage('stay')">풀빌라/호텔</a><a href="#golf" onclick="showPage('golf')">골프</a><a href="#packages" onclick="showPage('packages')">패키지 상품</a><a href="#travelTips" onclick="showPage('travelTips')">라오스 여행꿀팁</a><a href="#reviews" onclick="showPage('reviews')">여행후기</a><a href="#inquiries" onclick="showPage('inquiries')">상담문의</a></nav>
 </div></header>
 <main>
 <section id="home" class="page active">
@@ -34,7 +52,7 @@ footer{margin-top:55px;border-top:1px solid #d9d4c9;padding:30px 0;color:var(--m
 <div class="hero"><div class="hero-copy"><div class="eyebrow">LAOS · YOUR WAY</div><h1>라오스 여행의 시작,<br><em>봄봄과 함께 편안하게.</em></h1><p>라오스 현지 정보부터 가라오케, 숙소, 골프와 여행 패키지까지.<br>여행 준비에 필요한 정보를 봄봄에서 만나보세요.</p><div class="actions"><button class="btn" onclick="showPage('packages')">패키지 상품 보기 →</button><button class="btn secondary" onclick="showPage('inquiries')">맞춤 상담 요청</button></div></div></div>
 <aside class="rightcol">
 <div class="box" id="loginBox"><h3>회원 로그인</h3><input class="field" id="loginEmail" type="email" placeholder="이메일"><input class="field" id="loginPassword" type="password" placeholder="비밀번호"><div class="row"><button class="btn" onclick="login()">로그인</button><button class="linkbtn" onclick="signup()">회원가입</button><button class="linkbtn" onclick="resetPassword()">비밀번호 재설정</button></div><p class="small" id="authMessage">로그인하면 후기 작성과 비공개 상담을 이용할 수 있습니다.</p></div>
-<div class="box"><h3>봄봄 주요 메뉴</h3><p><a href="#packages" onclick="showPage('packages')">A~G 프리미엄 패키지</a></p><p><a href="#reviews" onclick="showPage('reviews')">여행자 후기 게시판</a></p><p><a href="#inquiries" onclick="showPage('inquiries')">1:1 비공개 상담문의</a></p></div>
+<div class="box"><h3>봄봄 주요 메뉴</h3><p><a href="#packages" onclick="showPage('packages')">A~G 프리미엄 패키지</a></p><p><a href="#travelTips" onclick="showPage('travelTips')">라오스 여행꿀팁</a></p><p><a href="#reviews" onclick="showPage('reviews')">여행자 후기 게시판</a></p><p><a href="#inquiries" onclick="showPage('inquiries')">1:1 비공개 상담문의</a></p></div>
 </aside></div>
 <div class="contact-strip" id="contact"><a class="contact kakao" href="https://open.kakao.com/o/sY1b2XZi" target="_blank" rel="noopener noreferrer">● 카카오톡 상담　laosbombom</a><a class="contact whatsapp" href="https://wa.me/laosbombom?s=p" target="_blank" rel="noopener noreferrer">☎ 왓츠앱 상담　@laosbombom</a><a class="contact telegram" href="https://t.me/laosbombom" target="_blank" rel="noopener noreferrer">➤ 텔레그램 상담　@laosbombom</a></div>
 <div class="section-head"><div><h2>라오스 프리미엄 패키지</h2><p>원하는 여행 스타일에 맞는 상품을 선택하세요.</p></div><a href="#packages" onclick="showPage('packages')">전체 상품 보기 →</a></div>
@@ -68,9 +86,33 @@ footer{margin-top:55px;border-top:1px solid #d9d4c9;padding:30px 0;color:var(--m
 </section>
 
 <section id="auth" class="page">
-<div class="panel" style="max-width:560px;margin:auto"><h2>회원 계정</h2><p class="small">이메일로 가입하고 로그인할 수 있습니다.</p>
-<input class="field" id="accountEmail" type="email" placeholder="이메일"><input class="field" id="accountPassword" type="password" placeholder="비밀번호 (6자 이상)">
-<div class="row"><button class="btn" onclick="loginFromAccount()">로그인</button><button class="btn" onclick="signupFromAccount()">회원가입</button><button class="linkbtn" onclick="logout()">로그아웃</button></div><p id="accountMessage" class="small"></p></div>
+<div class="panel" id="accountPanel" style="max-width:560px;margin:auto"></div>
+</section>
+
+<section id="travelTips" class="page">
+ <div class="section-head"><div><h2>라오스 여행꿀팁</h2><p>라오스 여행 준비와 현지 생활에 필요한 정보를 확인하세요.</p></div><button class="btn" onclick="loadTravelTips()">새로고침</button></div>
+ <div class="tip-toolbar"><input id="tipSearch" class="field" placeholder="여행 정보 검색" oninput="renderTravelTips()"><select id="tipCategory" class="field" onchange="renderTravelTips()"><option value="">전체 카테고리</option><option>여행준비</option><option>교통·통신</option><option>환전·결제</option><option>지역·일정</option><option>안전·생활</option><option>추천 여행코스</option></select></div>
+ <div id="travelTipList" class="tip-grid"><p>여행 정보를 불러오는 중입니다.</p></div>
+</section>
+<section id="travelTipDetail" class="page">
+ <button class="linkbtn" onclick="showPage('travelTips')">← 여행꿀팁 목록으로</button>
+ <article id="travelTipDetailContent"></article>
+</section>
+<section id="tipAdmin" class="page">
+ <div class="section-head"><div><h2>여행꿀팁 관리자</h2><p>게시글 작성, 수정, 공개 및 삭제를 관리합니다.</p></div><button class="btn" onclick="loadAdminTips()">목록 새로고침</button></div>
+ <div class="admin-layout">
+  <div class="panel"><h3 id="tipFormHeading">새 게시글 작성</h3>
+   <input id="tipTitle" class="field" placeholder="게시글 제목">
+   <select id="tipCategoryInput" class="field"><option>여행준비</option><option>교통·통신</option><option>환전·결제</option><option>지역·일정</option><option>안전·생활</option><option>추천 여행코스</option></select>
+   <input id="tipSummary" class="field" placeholder="짧은 요약">
+   <input id="tipImage" class="field" placeholder="대표 이미지 URL (선택)">
+   <textarea id="tipContent" class="field" rows="12" placeholder="게시글 본문을 입력하세요."></textarea>
+   <label class="small"><input id="tipPublish" type="checkbox"> 저장과 동시에 공개</label>
+   <div class="row" style="margin-top:12px"><button class="btn" onclick="saveTravelTip()">저장</button><button class="linkbtn" onclick="resetTipForm()">새 글 작성</button></div>
+   <p id="tipAdminMessage" class="small"></p>
+  </div>
+  <div class="panel"><h3>등록된 게시글</h3><div id="adminTipList">게시글을 불러오는 중입니다.</div></div>
+ </div>
 </section>
 
 <section id="reviews" class="page">
@@ -94,6 +136,9 @@ const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_CKtgpaZ_3tEXyucROkPsVA_NVUIMB6B
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 let currentUser = null;
 let passwordRecoveryMode = false;
+let isSiteAdmin = false;
+let editingTipId = null;
+let travelTipsCache = [];
 
 const packages = [
 {code:'A',name:'풀빌라 패키지',price:'$3XX',desc:'풀빌라, 렌터카(기사 포함), 마사지 2시간, 한식(아침·저녁), 가라오케',items:['풀빌라 숙박','렌터카 및 기사','마사지 2시간','한식 아침·저녁','가라오케']},
@@ -104,10 +149,46 @@ const packages = [
 {code:'F',name:'아파트 패키지',price:'$1XX',desc:'아파트 숙박과 가라오케 이용',items:['아파트 숙박','가라오케']},
 {code:'G',name:'아파트 + 에스코트 패키지',price:'$1XX',desc:'개별 상품으로 상세 내용은 상담 후 안내',items:['아파트 숙박','세부 구성은 개별 상담']}
 ];
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const page=document.getElementById(id);if(page)page.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(id==='reviews')loadReviews();if(id==='inquiries')loadInquiries();if(id==='packages')renderPackages('allPackages');}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const page=document.getElementById(id);if(page)page.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(id==='reviews')loadReviews();if(id==='inquiries')loadInquiries();if(id==='packages')renderPackages('allPackages');if(id==='travelTips')loadTravelTips();if(id==='tipAdmin')openTipAdmin();}
 function renderPackages(target){const el=document.getElementById(target);if(!el)return;el.innerHTML=packages.map(p=>`<article class="package-card"><div class="badge">PACKAGE ${p.code}</div><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${p.price}</div><button class="btn" onclick="openPackage('${p.code}')">상세 내용 보기 →</button></article>`).join('');}
 function openPackage(code){const p=packages.find(x=>x.code===code);if(!p)return;document.getElementById('packageDetailContent').innerHTML=`<div class="detail-hero"><div class="badge">PACKAGE ${p.code}</div><h1>${p.name}</h1><p>${p.desc}</p><div class="price" style="color:#f4d86a">${p.price} / 1인 기준</div><small>기본 안내 가격이며, 인원·일정·구성에 따라 최종 금액이 달라질 수 있습니다.</small></div><div class="detail-cols"><div class="panel"><h2>포함 내용</h2><ul class="list">${p.items.map(i=>`<li>${i}</li>`).join('')}</ul><p class="small">추가 옵션 및 정확한 제공 조건은 예약 전 상담으로 확인해 주세요.</p></div><div class="panel"><h2>예약 신청</h2><input id="bookingDate" type="date" class="field"><input id="bookingGuests" type="number" min="1" value="1" class="field" placeholder="인원"><input id="bookingName" class="field" placeholder="예약자 이름"><input id="bookingContact" class="field" placeholder="연락처 / 메신저 ID"><textarea id="bookingRequests" class="field" rows="3" placeholder="요청 사항"></textarea><button class="btn" onclick="submitBooking('${p.code}')">예약 상담 신청</button><p id="bookingStatus" class="small">로그인 없이 예약 상담을 신청할 수 있습니다. 접수 내용은 관리자만 확인합니다.</p></div></div>`;showPage('packageDetail');}
+function renderAccountPageUI(){
+  const panel=document.getElementById('accountPanel');
+  if(!panel)return;
+  if(currentUser){
+    const email=escapeHtml(currentUser.email||'회원');
+    panel.innerHTML=`
+      <h2>로그인 완료</h2>
+      <p class="small">현재 로그인된 계정입니다.</p>
+      <p><strong>${email}</strong></p>
+      <div class="row">
+        <button class="btn" onclick="showPage('reviews')">여행후기</button>
+        <button class="btn" onclick="showPage('inquiries')">내 상담내역</button>
+        ${isSiteAdmin?`<button class="btn" onclick="showPage('tipAdmin')">여행꿀팁 관리</button>`:''}
+        <button class="linkbtn" onclick="logout()">로그아웃</button>
+      </div>`;
+  }else{
+    panel.innerHTML=`
+      <h2>회원 계정</h2>
+      <p class="small">이메일로 가입하고 로그인할 수 있습니다.</p>
+      <input class="field" id="accountEmail" type="email" placeholder="이메일" autocomplete="username">
+      <input class="field" id="accountPassword" type="password" placeholder="비밀번호 (6자 이상)" autocomplete="current-password">
+      <div class="row">
+        <button class="btn" onclick="loginFromAccount()">로그인</button>
+        <button class="btn" onclick="signupFromAccount()">회원가입</button>
+      </div>
+      <p id="accountMessage" class="small"></p>`;
+    const emailInput=document.getElementById('accountEmail');
+    const passwordInput=document.getElementById('accountPassword');
+    [emailInput,passwordInput].forEach(input=>{
+      if(input) input.addEventListener('keydown',event=>{
+        if(event.key==='Enter'){event.preventDefault();loginFromAccount();}
+      });
+    });
+  }
+}
 function renderAuthUI(){
+  renderAccountPageUI();
   const loginBox=document.getElementById('loginBox');
   if(passwordRecoveryMode && loginBox){
     loginBox.innerHTML=`
@@ -200,9 +281,15 @@ async function login(){
 }
 async function signup(){const email=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPassword').value;if(password.length<6){document.getElementById('authMessage').textContent='비밀번호는 6자 이상 입력해 주세요.';return;}const {error}=await sb.auth.signUp({email,password});document.getElementById('authMessage').textContent=error?error.message:'가입 요청 완료. 이메일 인증이 필요할 수 있습니다.';}
 async function loginFromAccount(){
-  const {data,error}=await sb.auth.signInWithPassword({email:accountEmail.value.trim(),password:accountPassword.value});
-  if(error){accountMessage.textContent='로그인 실패: '+error.message;return;}
+  const email=document.getElementById('accountEmail')?.value.trim()||'';
+  const password=document.getElementById('accountPassword')?.value||'';
+  const message=document.getElementById('accountMessage');
+  if(!email||!password){if(message)message.textContent='이메일과 비밀번호를 입력해 주세요.';return;}
+  if(message)message.textContent='로그인 확인 중...';
+  const {data,error}=await sb.auth.signInWithPassword({email,password});
+  if(error){if(message)message.textContent='로그인 실패: '+error.message;return;}
   currentUser=data?.user||data?.session?.user||null;
+  await checkSiteAdmin();
   renderAuthUI();
 }
 async function signupFromAccount(){const {error}=await sb.auth.signUp({email:accountEmail.value.trim(),password:accountPassword.value});accountMessage.textContent=error?error.message:'가입 요청 완료. 이메일 인증 메일을 확인해 주세요.';}
@@ -235,7 +322,7 @@ async function saveNewPassword(){
   const authMessage=document.getElementById('authMessage');
   if(authMessage)authMessage.textContent='비밀번호가 변경되었습니다. 새 비밀번호로 로그인해 주세요.';
 }
-async function logout(){const {error}=await sb.auth.signOut();if(error){alert('로그아웃 오류: '+error.message);return;}currentUser=null;renderAuthUI();}
+async function logout(){const {error}=await sb.auth.signOut();if(error){alert('로그아웃 오류: '+error.message);return;}currentUser=null;isSiteAdmin=false;await checkSiteAdmin();renderAuthUI();}
 async function submitReview(){if(!currentUser){reviewMessage.textContent='먼저 로그인해 주세요.';return;}const title=reviewTitle.value.trim(),body=reviewBody.value.trim();if(!title||!body){reviewMessage.textContent='제목과 내용을 입력해 주세요.';return;}const {error}=await sb.from('reviews').insert({author_id:currentUser.id,title,body,status:'pending'});reviewMessage.textContent=error?error.message:'후기가 등록되었습니다. 관리자 승인 후 공개됩니다.';if(!error){reviewTitle.value='';reviewBody.value='';loadReviews();}}
 async function loadReviews(){const el=document.getElementById('reviewList');if(!el)return;const {data,error}=await sb.from('reviews').select('id,title,body,status,created_at').eq('status','published').order('created_at',{ascending:false}).limit(50);if(error){el.textContent='후기를 불러오지 못했습니다: '+error.message;return;}el.innerHTML=data.length?data.map(r=>`<article class="post"><span class="badge">${new Date(r.created_at).toLocaleDateString('ko-KR')}</span><h3>${escapeHtml(r.title)}</h3><p>${escapeHtml(r.body)}</p></article>`).join(''):'아직 공개된 후기가 없습니다.';}
 async function submitInquiry(){const name=document.getElementById('inquiryName').value.trim();const subject=document.getElementById('inquirySubject').value.trim();const message=document.getElementById('inquiryMessage').value.trim();const contact=document.getElementById('contactValue').value.trim();if(!name||!subject||!message||!contact){inquiryMessageStatus.textContent='이름, 문의 제목, 문의 내용, 연락처를 모두 입력해 주세요.';return;}const savedMessage=`신청자: ${name}\\n\\n${message}`;inquiryMessageStatus.textContent='상담을 접수하고 있습니다...';const {error}=await sb.from('inquiries').insert({user_id:currentUser?.id??null,subject,message:savedMessage,contact_method:contactMethod.value,contact_value:contact});if(error){inquiryMessageStatus.textContent='문의 접수 오류: '+error.message;return;}const {error:notifyError}=await sb.functions.invoke('notify-new-inquiry',{body:{name,subject,message,contact_method:contactMethod.value,contact_value:contact}});inquiryMessageStatus.textContent=notifyError?'상담은 접수됐지만 관리자 알림 전송에 실패했습니다. 봄봄에서 확인 후 연락드리겠습니다.':'상담 문의가 접수되었습니다. 담당자가 확인 후 연락드리겠습니다.';document.getElementById('inquiryName').value='';document.getElementById('inquirySubject').value='';document.getElementById('inquiryMessage').value='';document.getElementById('contactValue').value='';if(currentUser)loadInquiries();}
@@ -286,6 +373,83 @@ async function submitBooking(code){
     :'예약 상담 신청이 접수되었습니다. 담당자가 확인 후 연락드리겠습니다.';
   document.getElementById('bookingRequests').value='';
 }
+async function checkSiteAdmin(){
+  isSiteAdmin=false;
+  if(currentUser){
+    const {data,error}=await sb.from('site_admins').select('user_id').eq('user_id',currentUser.id).maybeSingle();
+    if(!error && data) isSiteAdmin=true;
+  }
+  const slot=document.getElementById('adminNavSlot');
+  if(slot) slot.innerHTML=isSiteAdmin?`<button class="linkbtn" onclick="showPage('tipAdmin')">여행꿀팁 관리</button>`:'';
+  return isSiteAdmin;
+}
+async function loadTravelTips(){
+  const el=document.getElementById('travelTipList'); if(!el)return;
+  el.textContent='여행 정보를 불러오는 중입니다.';
+  await checkSiteAdmin();
+  let query=sb.from('travel_tips').select('id,slug,title,category,summary,content,cover_image_url,is_published,published_at,created_at').order('created_at',{ascending:false});
+  if(!isSiteAdmin) query=query.eq('is_published',true);
+  const {data,error}=await query;
+  if(error){el.textContent='여행 정보를 불러오지 못했습니다: '+error.message;return;}
+  travelTipsCache=data||[]; renderTravelTips();
+}
+function renderTravelTips(){
+  const el=document.getElementById('travelTipList'); if(!el)return;
+  const q=(document.getElementById('tipSearch')?.value||'').trim().toLowerCase();
+  const cat=document.getElementById('tipCategory')?.value||'';
+  const rows=travelTipsCache.filter(t=>(!cat||t.category===cat)&&(!q||[t.title,t.summary,t.content].join(' ').toLowerCase().includes(q)));
+  el.innerHTML=rows.length?rows.map(t=>`<article class="tip-card" onclick="openTravelTip(${Number(t.id)})"><span class="badge">${escapeHtml(t.category)}${t.is_published?'':' · 비공개'}</span><h3>${escapeHtml(t.title)}</h3><p>${escapeHtml(t.summary||'라오스 여행에 도움이 되는 정보입니다.')}</p><span class="small">자세히 보기 →</span></article>`).join(''):'등록된 여행꿀팁이 없습니다.';
+}
+function openTravelTip(id){
+  const t=travelTipsCache.find(x=>Number(x.id)===Number(id)); if(!t)return;
+  if(!t.is_published&&!isSiteAdmin){alert('공개되지 않은 게시글입니다.');return;}
+  const image=t.cover_image_url?`<img src="${escapeHtml(t.cover_image_url)}" alt="${escapeHtml(t.title)}" style="width:100%;max-height:360px;object-fit:cover;border-radius:10px;margin:14px 0">`:'';
+  document.getElementById('travelTipDetailContent').innerHTML=`<div class="detail-hero"><span class="badge">${escapeHtml(t.category)}</span><h1>${escapeHtml(t.title)}</h1><p>${escapeHtml(t.summary||'')}</p></div>${image}<div class="tip-content">${escapeHtml(t.content)}</div><p class="small">라오스 봄봄 여행 정보</p>`;
+  showPage('travelTipDetail');
+}
+async function openTipAdmin(){
+  const ok=await checkSiteAdmin();
+  if(!ok){alert('관리자 계정으로 로그인해 주세요.');showPage('home');return;}
+  await loadAdminTips();
+}
+async function loadAdminTips(){
+  const el=document.getElementById('adminTipList'); if(!el)return;
+  if(!await checkSiteAdmin()){el.textContent='관리자 권한이 없습니다.';return;}
+  const {data,error}=await sb.from('travel_tips').select('id,title,category,is_published,created_at').order('created_at',{ascending:false});
+  if(error){el.textContent='목록 오류: '+error.message;return;}
+  el.innerHTML=data.length?data.map(t=>`<div class="admin-list-item"><h4>${escapeHtml(t.title)}</h4><span class="small">${escapeHtml(t.category)} · ${t.is_published?'공개':'비공개'}</span><div class="admin-actions"><button class="linkbtn" onclick="editTravelTip(${Number(t.id)})">수정</button><button class="linkbtn" onclick="toggleTravelTip(${Number(t.id)},${!t.is_published})">${t.is_published?'비공개로':'공개하기'}</button><button class="linkbtn" onclick="deleteTravelTip(${Number(t.id)})">삭제</button></div></div>`).join(''):'등록된 게시글이 없습니다.';
+}
+function resetTipForm(){editingTipId=null;document.getElementById('tipFormHeading').textContent='새 게시글 작성';['tipTitle','tipSummary','tipImage','tipContent'].forEach(id=>document.getElementById(id).value='');document.getElementById('tipCategoryInput').selectedIndex=0;document.getElementById('tipPublish').checked=false;document.getElementById('tipAdminMessage').textContent='';}
+async function editTravelTip(id){
+  const {data,error}=await sb.from('travel_tips').select('*').eq('id',id).single();
+  if(error){alert('게시글을 불러오지 못했습니다: '+error.message);return;}
+  editingTipId=id;document.getElementById('tipFormHeading').textContent='게시글 수정';document.getElementById('tipTitle').value=data.title||'';document.getElementById('tipCategoryInput').value=data.category||'여행준비';document.getElementById('tipSummary').value=data.summary||'';document.getElementById('tipImage').value=data.cover_image_url||'';document.getElementById('tipContent').value=data.content||'';document.getElementById('tipPublish').checked=!!data.is_published;document.getElementById('tipAdminMessage').textContent='수정할 내용을 변경한 뒤 저장하세요.';window.scrollTo({top:0,behavior:'smooth'});
+}
+async function saveTravelTip(){
+  const msg=document.getElementById('tipAdminMessage');
+  if(!await checkSiteAdmin()){msg.textContent='관리자 권한이 없습니다.';return;}
+  const title=document.getElementById('tipTitle').value.trim(),category=document.getElementById('tipCategoryInput').value,summary=document.getElementById('tipSummary').value.trim(),content=document.getElementById('tipContent').value.trim(),cover_image_url=document.getElementById('tipImage').value.trim(),is_published=document.getElementById('tipPublish').checked;
+  if(!title||!content){msg.textContent='제목과 본문을 입력해 주세요.';return;}
+  const payload={title,category,summary,content,cover_image_url:cover_image_url||null,is_published,published_at:is_published?new Date().toISOString():null};
+  msg.textContent='저장 중...';
+  let result;
+  if(editingTipId){result=await sb.from('travel_tips').update(payload).eq('id',editingTipId);}
+  else{payload.slug='tip-'+Date.now();payload.created_by=currentUser.id;result=await sb.from('travel_tips').insert(payload);}
+  if(result.error){msg.textContent='저장 실패: '+result.error.message;return;}
+  msg.textContent='게시글이 저장되었습니다.';resetTipForm();await loadAdminTips();await loadTravelTips();
+}
+async function toggleTravelTip(id,published){
+  if(!await checkSiteAdmin())return;
+  const {error}=await sb.from('travel_tips').update({is_published:published,published_at:published?new Date().toISOString():null}).eq('id',id);
+  if(error){alert('상태 변경 실패: '+error.message);return;}await loadAdminTips();await loadTravelTips();
+}
+async function deleteTravelTip(id){
+  if(!await checkSiteAdmin())return;
+  if(!confirm('이 게시글을 삭제할까요? 삭제 후 복구할 수 없습니다.'))return;
+  const {error}=await sb.from('travel_tips').delete().eq('id',id);
+  if(error){alert('삭제 실패: '+error.message);return;}await loadAdminTips();await loadTravelTips();
+}
+
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 async function recordVisit(){await sb.from('site_visits').insert({page_path:location.pathname+location.hash,referrer:document.referrer||null});const start=new Date();start.setHours(0,0,0,0);const {count}=await sb.from('site_visits').select('*',{count:'exact',head:true}).gte('created_at',start.toISOString());const {count:total}=await sb.from('site_visits').select('*',{count:'exact',head:true});todayCount.textContent=count??'-';totalCount.textContent=total??'-';onlineCount.textContent='측정 준비 중';}
 renderPackages('homePackages');
@@ -302,6 +466,7 @@ sb.auth.onAuthStateChange((event,session)=>{
   }
 
   currentUser=session?.user||null;
+  checkSiteAdmin();
   if(passwordRecoveryMode){
     renderAuthUI();
     return;
