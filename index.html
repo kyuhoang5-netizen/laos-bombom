@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="라오스 여행을 더 편안하고 특별하게, 라오스 봄봄">
+<meta name="description" content="라오스 봄봄 현지 여행 가이드. 비엔티안 숙소, 골프, 가라오케, 여행 꿀팁과 여행후기를 확인하고 맞춤 상담을 신청하세요.">
+<link rel="canonical" href="https://laosbombom.com/"> 
+<meta property="og:type" content="website">
+<meta property="og:title" content="라오스 봄봄 | Laos Bombom Travel Guide">
+<meta property="og:description" content="낯선 라오스에서, 여러분 곁에 봄봄이 있습니다. 현지 여행 정보와 숙소·골프·가라오케 안내.">
+<meta property="og:url" content="https://laosbombom.com/">
 <title>라오스 봄봄 | Laos Bombom</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -182,7 +187,7 @@ footer{margin-top:55px;border-top:1px solid #d9d4c9;padding:30px 0;color:var(--m
 </head>
 <body>
 <div class="utility"><div class="stats">
-<span>현재 접속자 <b id="onlineCount">-</b></span><span>오늘 방문자 <b id="todayCount">-</b></span><span>전체 방문자 <b id="totalCount">-</b></span>
+<span title="최근 3분 이내 접속 상태를 갱신한 방문자 수">현재 접속자 <b id="onlineCount">확인 중</b></span><span>오늘 방문자 <b id="todayCount">확인 중</b></span><span>전체 방문자 <b id="totalCount">확인 중</b></span>
 </div><div id="authStatus"><a href="#auth" onclick="showPage('auth')">로그인 · 회원가입</a></div><span id="adminNavSlot"></span></div>
 <header class="brandbar"><div class="brand-inner">
 <a class="logo" href="#home" onclick="showPage('home')"><span class="mark">봄</span><span><strong>라오스 봄봄</strong><small>LAOS · TRAVEL GUIDE</small></span></a>
@@ -670,7 +675,17 @@ async function saveNewPassword(){
 }
 async function logout(){const {error}=await sb.auth.signOut();if(error){alert('로그아웃 오류: '+error.message);return;}currentUser=null;isSiteAdmin=false;await checkSiteAdmin();renderAuthUI();}
 async function submitReview(){if(!currentUser){reviewMessage.textContent='먼저 로그인해 주세요.';return;}const title=reviewTitle.value.trim(),body=reviewBody.value.trim();if(!title||!body){reviewMessage.textContent='제목과 내용을 입력해 주세요.';return;}const {error}=await sb.from('reviews').insert({author_id:currentUser.id,title,body,status:'pending'});reviewMessage.textContent=error?error.message:'후기가 등록되었습니다. 관리자 승인 후 공개됩니다.';if(!error){reviewTitle.value='';reviewBody.value='';loadReviews();}}
-async function loadReviews(){const el=document.getElementById('reviewList');if(!el)return;const {data,error}=await sb.from('reviews').select('id,title,body,status,created_at').eq('status','published').order('created_at',{ascending:false}).limit(50);if(error){el.textContent='후기를 불러오지 못했습니다: '+error.message;return;}el.innerHTML=data.length?data.map(r=>`<article class="post"><span class="badge">${new Date(r.created_at).toLocaleDateString('ko-KR')}</span><h3>${escapeHtml(r.title)}</h3><p>${escapeHtml(r.body)}</p></article>`).join(''):'아직 공개된 후기가 없습니다.';}
+async function loadReviews(){
+ const el=document.getElementById('reviewList');if(!el)return;
+ const {data,error}=await sb.from('reviews').select('id,title,body,status,created_at').eq('status','published').order('created_at',{ascending:false}).limit(50);
+ if(error){el.textContent='후기를 불러오지 못했습니다: '+error.message;return;}
+ el.innerHTML=data.length?data.map(r=>`<article class="post">
+   <span class="badge">${new Date(r.created_at).toLocaleDateString('ko-KR')}</span>
+   <h3><a href="/reviews/${encodeURIComponent(r.id)}" rel="bookmark">${escapeHtml(r.title)}</a></h3>
+   <p>${escapeHtml(r.body)}</p>
+   <a class="small" href="/reviews/${encodeURIComponent(r.id)}">후기 자세히 보기 →</a>
+ </article>`).join(''):'아직 공개된 후기가 없습니다.';
+}
 
 function startGolfInquiry(subject){
  const title=document.getElementById('inquirySubject');
@@ -834,7 +849,61 @@ async function deleteTravelTip(id){
 }
 
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-async function recordVisit(){await sb.from('site_visits').insert({page_path:location.pathname+location.hash,referrer:document.referrer||null});const start=new Date();start.setHours(0,0,0,0);const {count}=await sb.from('site_visits').select('*',{count:'exact',head:true}).gte('created_at',start.toISOString());const {count:total}=await sb.from('site_visits').select('*',{count:'exact',head:true});todayCount.textContent=count??'-';totalCount.textContent=total??'-';onlineCount.textContent='측정 준비 중';}
+let visitHeartbeatTimer=null;
+function getVisitorId(){
+  const key='bombom_visitor_id';
+  try{
+    let id=localStorage.getItem(key);
+    if(!id){id=(crypto.randomUUID?crypto.randomUUID():('v-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)));localStorage.setItem(key,id);}
+    return id;
+  }catch{
+    return 'v-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+  }
+}
+async function refreshVisitCounts(){
+  const todayEl=document.getElementById('todayCount');
+  const totalEl=document.getElementById('totalCount');
+  const onlineEl=document.getElementById('onlineCount');
+  try{
+    const {data,error}=await sb.rpc('get_site_visit_counts');
+    if(error) throw error;
+    const row=Array.isArray(data)?data[0]:data;
+    if(todayEl) todayEl.textContent=Number(row?.today_count??0).toLocaleString('ko-KR');
+    if(totalEl) totalEl.textContent=Number(row?.total_count??0).toLocaleString('ko-KR');
+  }catch(error){
+    console.error('방문자 통계 조회 오류:',error);
+    if(todayEl) todayEl.textContent='확인 중';
+    if(totalEl) totalEl.textContent='확인 중';
+  }
+  try{
+    const {data,error}=await sb.rpc('get_active_visitor_count');
+    if(error) throw error;
+    if(onlineEl) onlineEl.textContent=Number(data??0).toLocaleString('ko-KR');
+  }catch(error){
+    console.error('현재 접속자 조회 오류:',error);
+    if(onlineEl) onlineEl.textContent='확인 중';
+  }
+}
+async function updateVisitorPresence(){
+  const visitorId=getVisitorId();
+  const {error}=await sb.from('site_presence').upsert(
+    {visitor_id:visitorId,last_seen:new Date().toISOString()},
+    {onConflict:'visitor_id',ignoreDuplicates:false}
+  );
+  if(error) console.error('접속 상태 갱신 오류:',error);
+  const {data,countError}=await sb.rpc('get_active_visitor_count');
+  const onlineEl=document.getElementById('onlineCount');
+  if(countError){console.error('현재 접속자 집계 오류:',countError);if(onlineEl)onlineEl.textContent='확인 중';}
+  else if(onlineEl) onlineEl.textContent=Number(data??0).toLocaleString('ko-KR');
+}
+async function recordVisit(){
+  const {error:insertError}=await sb.from('site_visits').insert({page_path:location.pathname+location.hash,referrer:document.referrer||null});
+  if(insertError) console.error('방문 기록 저장 오류:',insertError);
+  await updateVisitorPresence();
+  await refreshVisitCounts();
+  if(visitHeartbeatTimer) clearInterval(visitHeartbeatTimer);
+  visitHeartbeatTimer=setInterval(updateVisitorPresence,60000);
+}
 renderPackages('homePackages');
 
 // Password recovery callback: keep Supabase's recovery session and show the
