@@ -886,15 +886,17 @@ async function refreshVisitCounts(){
 }
 async function updateVisitorPresence(){
   const visitorId=getVisitorId();
-  const {error}=await sb.from('site_presence').upsert(
-    {visitor_id:visitorId,last_seen:new Date().toISOString()},
-    {onConflict:'visitor_id',ignoreDuplicates:false}
-  );
-  if(error) console.error('접속 상태 갱신 오류:',error);
-  const {data,countError}=await sb.rpc('get_active_visitor_count');
   const onlineEl=document.getElementById('onlineCount');
-  if(countError){console.error('현재 접속자 집계 오류:',countError);if(onlineEl)onlineEl.textContent='확인 중';}
-  else if(onlineEl) onlineEl.textContent=Number(data??0).toLocaleString('ko-KR');
+  try{
+    // Use a SECURITY DEFINER RPC for the heartbeat so anonymous visitors do
+    // not need direct SELECT/UPSERT access to the presence table.
+    const {data,error}=await sb.rpc('heartbeat_site_presence',{p_visitor_id:visitorId});
+    if(error) throw error;
+    if(onlineEl) onlineEl.textContent=Number(data??0).toLocaleString('ko-KR');
+  }catch(error){
+    console.error('접속 상태 갱신 오류:',error);
+    if(onlineEl) onlineEl.textContent='확인 중';
+  }
 }
 async function recordVisit(){
   const {error:insertError}=await sb.from('site_visits').insert({page_path:location.pathname+location.hash,referrer:document.referrer||null});
