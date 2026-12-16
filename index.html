@@ -33,6 +33,10 @@ footer{margin-top:55px;border-top:1px solid #d9d4c9;padding:30px 0;color:var(--m
 .tip-card h3{color:var(--navy);margin:8px 0;font-size:17px}
 .tip-card p{color:var(--muted);font-size:13px;line-height:1.7}
 .tip-content{white-space:pre-wrap;line-height:1.9;background:var(--paper);border:1px solid var(--line);padding:24px;border-radius:10px}
+.coupang-banner-wrap{margin:20px 0 24px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:10px;text-align:center}
+.coupang-banner-wrap a{display:inline-block;max-width:100%}
+.coupang-banner-wrap img{display:block;width:100%;max-width:728px;height:auto;margin:auto}
+.coupang-disclosure{font-size:11px;line-height:1.6;color:var(--muted);margin:0 0 10px}
 .admin-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:18px}
 .admin-list-item{border-bottom:1px solid var(--line);padding:12px 0}
 .admin-list-item h4{margin:0 0 7px;color:var(--navy)}
@@ -420,6 +424,10 @@ footer{margin-top:55px;border-top:1px solid #d9d4c9;padding:30px 0;color:var(--m
 <section id="travelTips" class="page">
  <div class="section-head"><div><h2>라오스 여행꿀팁</h2><p>라오스 여행 준비와 현지 생활에 필요한 정보를 확인하세요.</p></div><button class="btn" onclick="loadTravelTips()">새로고침</button></div>
  <div class="tip-toolbar"><input id="tipSearch" class="field" placeholder="여행 정보 검색" oninput="renderTravelTips()"><select id="tipCategory" class="field" onchange="renderTravelTips()"><option value="">전체 카테고리</option><option>여행준비</option><option>교통·통신</option><option>환전·결제</option><option>지역·일정</option><option>안전·생활</option><option>추천 여행코스</option></select></div>
+ <aside class="coupang-banner-wrap" aria-label="여행 준비용품 제휴 광고">
+  <p class="coupang-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  <a href="https://link.coupang.com/a/jwBECNeq9Q" target="_blank" referrerpolicy="unsafe-url"><img src="https://ads-partners.coupang.com/banners/1067579?trackingCode=AF5707296&subId=&traceId=V0-301-5f9bd61900e673c0-I1067579&w=728&h=90" alt="쿠팡 가전·디지털 카테고리 배너" loading="lazy"></a>
+ </aside>
  <div id="travelTipList" class="tip-grid"><p>여행 정보를 불러오는 중입니다.</p></div>
 </section>
 <section id="travelTipDetail" class="page">
