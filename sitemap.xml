@@ -1,5 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://laosbombom.com/</loc></url>
-  <url><loc>https://laosbombom.com/golf-air-cover/</loc><lastmod>2026-12-26</lastmod></url>
+  <url>
+    <loc>https://laosbombom.com/</loc>
+  </url>
+  <url>
+    <loc>https://laosbombom.com/travel-tips/vientiane-vangvieng-daytrip</loc>
+  </url>
+  <url>
+    <loc>https://laosbombom.com/travel-tips/vientiane-airport-transport</loc>
+  </url>
+  <url>
+    <loc>https://laosbombom.com/travel-tips/laos-sim-internet-guide</loc>
+  </url>
+  <url>
+    <loc>https://laosbombom.com/travel-tips/laos-currency-payment-guide</loc>
+  </url>
+  <url>
+    <loc>https://laosbombom.com/travel-tips/laos-travel-checklist</loc>
+  </url>
+  <url>
+    <loc>https://laosbombom.com/golf-air-cover/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
 </urlset>
